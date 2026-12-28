@@ -98,6 +98,7 @@ def check_socket_review():
         e1_fit = read(ROOT / 'docs/data/a3-p2e-fit.json')
         e1 = proof['P2E']
         if (e1_fit['A3'] != e1['card_reference'] or e1['artwork'] != 'E.1' or e1_fit['measured_X61_FRU']
+                or not e1_fit['revision'].endswith('E.1b')
                 or e1_fit['probe_revision'] != results['revision'] or current['probe_revision'] != results['revision']
                 or e1_fit['step_models_compared'] != 300 or e1_fit['inspection_STEP_solids_reimported'] != 301
                 or e1['matching_copper_contacts'] != 52 or e1['matching_mask_contacts'] != 52
@@ -262,10 +263,17 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2E.zip') as p2e:
             for key,path in [('Checks/E1.json',ROOT/'docs/data/a3-p2e.json'),
                              ('README.md', ROOT/'docs/manufacturing/a3-p2e.md'),
+                             ('Checks/Reference.json', ROOT/'docs/data/a3-p2e-planes.json'),
+                             ('Drawings/P2E-planes.svg',ntc_dir/'A3-P2E-planes.svg'),
                              ('Drawings/P2E-probes.svg',ntc_dir/'A3-P2E-probes.svg'),
                              ('P2E-start.md', ROOT/'docs/manufacturing/a3-p2e-start.md'),
                              ('P2E-limits.md', ROOT/'docs/manufacturing/a3-p2e-limits.md'),
                              ('Checks/measure_p2e_thermal.py', ROOT/'scripts/measure_p2e_thermal.py'),
+                             ('P2E-cycle.md', ROOT/'docs/manufacturing/a3-p2e-cycle.md'),
+                             ('Checks/measure_p2e_cycle.py', ROOT/'scripts/measure_p2e_cycle.py'),
+                             ('Checks/test_p2e_cycle.py', ROOT/'scripts/test_p2e_cycle.py'),
+                             ('Rework/PAIR-ONLY.svg',ntc_dir/'A3-P2E-pair.svg'),
+                             ('Checks/Cycle.json', ROOT/'docs/data/a3-p2e-cycle.json'),
                              ('Checks/CN10.json', ROOT/'docs/data/a3-p2e-cn10.json'),
                              ('Drawings/P2E.svg',ntc_dir/'A3-P2E.svg'),
                              ('Drawings/Layers/U1.png',ntc_dir/'A3-P2E-registration.png'),
@@ -297,12 +305,39 @@ def write_index(data):
             early49, late49 = map(float, PROFILES['p2e_49k9'])
             if not early49 <= temp49['hot_off']['min_C'] < temp49['hot_off']['max_C'] <= late49:
                 raise ValueError('Review earlier trip threshold')
+            from measure_p2e_cycle import HEADER as cycle_cols
+            if p2e.read("Checks/P2E-cycle.csv").decode().splitlines() != [",".join(cycle_cols)]:
+                raise ValueError("Check the cycle capture header")
+            cycle=json.loads(p2e.read("Checks/Cycle.json"))
+            reference=json.loads(p2e.read("Checks/Reference.json"))
+            if (any(d["layout_revision"] != "E.1b" for d in (cycle,cam,e1,json.loads(p2e.read("Checks/CN10.json"))))
+                    or reference["layout"]!="E.1b" or len(reference["windows"])!=77 or
+                    len(reference["changes"])!=3 or any(b["projected_trace_gap_mm2"]!=0 or b["edge_margin_mm"]<=0
+                        for a,b in reference["changes"].values())):
+                raise ValueError("Review the E.1b layout and drilled planes")
+            pair=json.loads(p2e.read("Checks/R173-R174.json"))
+            if (cycle["measured"] or cycle["release"] or cycle["fixture"]!="B1.14-ME" or
+                 set(pair["changed"])!={"R173","R174"} or len(pair["same_artwork"])!=17 or
+                 pair["identical_nets"]!=438 or pair["fitted"]!=300 or
+                 any(pair[k] for k in ("erc","drc","extended_drc","parity","unconnected","release","measured"))):
+                raise ValueError("Check the E.1 paired divider trial")
+            e_profiles={"ntc_57k6":"default","ntc_71k5":"late","p2e_49k9":"early","pair_2870_499":"pair"}
+            options=cycle["options"]
+            for profile,name in e_profiles.items():
+                low,high=map(float, PROFILES[profile])
+                t=options[name]["stress"]["temperatures"]["hot_off"]
+                if not low<=t["min_C"]<t["max_C"]<=high or options[name]["mesh"]["fine"]["n"]!=104:
+                    raise ValueError("Update E.1 hot limits for "+name)
             dc = json.loads(p2e.read('Checks/CN10.json'))
             if dc['release'] or dc['measured'] or dc['fixture'] != 'B1.14-ME' or len(dc['results']) != 104:
                 raise ValueError('E.1 contact and gate analysis')
         data['p2e']={k:e1[k] for k in ('assumed_return_V','sense_max_V')}
-        data['p2e']['bench'] = dc['bench_R7']['fine']
-        data['p2e']['slot_mA'] = {k:1000 * dc['results']['three_50/'+k]['card_A'] for k in dc['stages']}
+        data['p2e']['cycle'] = dict(
+            default=dict(rail=options["default"]["rail"]), pair=dict(rail=options["pair"]["rail"]),
+            ct=dict(tau_ms=cycle["C173"]["tau_ms"],floor_V=cycle["C173"]["cases_nA"]["5"]["floor_V"]),
+            cold=options["default"]["timing"]["cold"])
+        data['p2e']['bench'] = options['default']['mesh']['fine']['bench']
+        data['p2e']['slot_mA'] = options['default']['mesh']['fine']['three_50_mA']
         restart = read(ROOT/'docs/data/a3-reset-p2d.json')
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2D.zip') as p2d:
             for name, path in (
@@ -536,7 +571,6 @@ def write_index(data):
         if set(choices) != set(NTC_PROFILES):
             raise ValueError('Unexpected R173 variants')
         data['thermalTarget'] = float(TARGET)
-        data['thermalChoices'] = {}
         for profile, limits in NTC_PROFILES.items():
             row = choices[profile]
             if row['early_late_trip_limits_c'] != list(map(float, limits)):
@@ -548,9 +582,11 @@ def write_index(data):
                 raise ValueError('E.1 thermal inputs must match the interactive calculator')
             if row['thresholds_c'] != temperatures:
                 raise ValueError('Thermal limits have changed for ' + profile)
-            data['thermalChoices'][profile] = dict(row, thresholds_c=temperatures)
-        data['thermalChoices']['p2e_49k9'] = dict(
-            R173_ohms=49900, thresholds_c=temp49, early_late_trip_limits_c=[early49,late49])
+        data['thermalChoices'] = {
+            profile: dict(R173_ohms=options[name]["rail"]["ohm"][0],
+                          thresholds_c=options[name]["stress"]["temperatures"],
+                          early_late_trip_limits_c=list(map(float,PROFILES[profile])))
+            for profile,name in e_profiles.items() if name!="pair"}
         slot_source = read(ROOT / 'docs/data/a3-ntc-slot-input.json')
         if slot_source != json.loads(ntc.read('Checks/A3-NTC-slot-input.json')):
             raise ValueError('Slot report differs from A3 NTC package')

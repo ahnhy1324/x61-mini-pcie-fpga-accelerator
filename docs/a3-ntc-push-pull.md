@@ -1,6 +1,8 @@
 # A3 NTC 열 보호 회로 시험
 
-**A3 NTC 초도 견적은 PCB 하면 센서의 약 60°C 차단과 50°C 냉각 복귀를 적용한다.** 두 값은 첫 시제품의 동작 기준이다. 기본 상용 등급의 권장 접합 온도는 0–85°C, 소량 산업용 등급은 −40–100°C다. 두 실장안에 모두 75°C 접합 검증 목표를 적용한다. [센서 온도와 차단 후 여유 비교](../review/index.html#a3-r173) 닫힌 X61에서 센서와 U1 접합의 온도차, 보호 반응 이후 추가 온도 상승, 연속 부하 온도를 측정해야 보호 온도를 확정할 수 있다. [현행 열 설계와 판정](thermal-environment-design.md) · [NTC 공정 검토와 견적](manufacturing/a3-ntc-first-article.md) · [Lattice 권장 동작 조건](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+**A3 NTC 초도 견적은 PCB 하면 센서의 약 60°C 차단과 50°C 냉각 복귀를 적용한다.** 두 값은 첫 시제품의 동작 기준이다. 기본 상용 등급의 권장 접합 온도는 0–85°C, 소량 산업용 등급은 −40–100°C다. 두 실장안에 모두 75°C 접합 검증 목표를 적용한다. [초도판 센서 온도와 차단 후 여유 비교](../review/environment.html#a3-ntc-thermal) 닫힌 X61에서 센서와 U1 접합의 온도차, 보호 반응 이후 추가 온도 상승, 연속 부하 온도를 측정해야 보호 온도를 확정할 수 있다. [현행 열 설계와 판정](thermal-environment-design.md) · [NTC 공정 검토와 견적](manufacturing/a3-ntc-first-article.md) · [Lattice 권장 동작 조건](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+
+현재 E.1에는 [E.1 온도 판정표](manufacturing/a3-p2e-limits.md)와 [계산기](../review/index.html#a3-r173)를 사용한다. 이 문서의 초기 공차 범위는 E.1에 추가한 동박 전위차와 납땜 오차를 포함하지 않는다.
 
 ## 회로와 부품 검증
 

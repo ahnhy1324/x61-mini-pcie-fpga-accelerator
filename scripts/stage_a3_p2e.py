@@ -75,7 +75,7 @@ def sheet(b, folder):
     path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
-        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1 - switched slot")
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1b - switched slot")
 
         def remove(prefix):
             return substitute(t, _expression(t, t.index(prefix)), "")
@@ -403,6 +403,79 @@ def route(b):
             t.SetPosition(mm((129.41, 108.0) if v else (129.41, 105.85)))
 
 
+def refine_references(b):
+    """E.1b. Set the six local paths explicitly. Keep widths, endpoints and the drill map except one via."""
+    from collections import Counter
+
+    def position(p):
+        return tuple(round(v, 5) for v in pcb.ToMM(p))
+
+    def at(x, y):
+        return pcb.VECTOR2I(round(x * 1e6), round(y * 1e6))
+
+    moves = {
+        ("THERM_HOT_REF", B): {
+            (128.98, 96.65): (129.1, 96.77),
+            (128.98, 97.72): (129.1, 97.69),
+            (128.7, 98): (128.79, 98),
+        },
+        ("/filters/AUX_CT", F): {
+            (129.2, 83.66): (129.20, 83.66),
+            (129.41, 83.87): (129.425, 83.885),
+            (129.41, 84.67): (129.425, 84.655),
+        },
+        ("USB_MAIN_EN", pcb.In3_Cu): {(128.55, 83.7): (128.518, 83.732), (128.55, 88.9): (128.518, 88.932)},
+        ("/debug/LED_DONE_A", pcb.In3_Cu): {
+            (128.3, 84.4): (128.282, 84.418),
+            (128.3, 80.0): (128.282, 80.018),
+        },
+    }
+    edits = Counter()
+    for t in list(b.GetTracks()):
+        name = t.GetNetname()
+        key = name, t.GetLayer()
+        if key in moves:
+            for get, setp in [(t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)]:
+                a = position(get())
+                if a in moves[key]:
+                    setp(at(*moves[key][a]))
+                    edits[name] += 1
+        if name == "THERM_NTC" and t.GetLayer() == pcb.In1_Cu:
+            # Leave the NTC via at the comparator. Take the vertical section clear of R177.2.
+            if position(t.GetStart()) == (126.75, 94.9):
+                assert position(t.GetEnd()) == (126.75, 97.55) and t.GetWidth() == 125000
+                t.SetStart(at(127.10, 95.25))
+                t.SetEnd(at(127.10, 97.20))
+                q = pcb.PCB_TRACK(b)
+                q.SetNet(t.GetNet())
+                q.SetLayer(t.GetLayer())
+                q.SetWidth(t.GetWidth())
+                q.SetStart(at(126.75, 94.9))
+                q.SetEnd(t.GetStart())
+                b.Add(q)
+                edits[name] += 1
+            elif position(t.GetStart()) == (126.75, 97.55):
+                assert position(t.GetEnd()) == (126.45, 97.85)
+                t.SetStart(at(127.10, 97.20))
+                edits[name] += 1
+        if name == "RAMP_2V5" and position(t.GetEnd()) == (128.985, 84.335):
+            # Free the plane under AUX_CT without narrowing the power exit or approaching the cut edge.
+            if t.Type() == pcb.PCB_VIA_T:
+                t.SetPosition(at(128.93, 84.335))
+            else:
+                assert t.GetWidth() == 250000 and position(t.GetStart()) == (128.705, 84.335)
+                t.SetEnd(at(128.93, 84.335))
+            edits[name] += 1
+    assert edits == {
+        "THERM_HOT_REF": 6,
+        "/filters/AUX_CT": 6,
+        "USB_MAIN_EN": 4,
+        "/debug/LED_DONE_A": 4,
+        "THERM_NTC": 2,
+        "RAMP_2V5": 2,
+    }, edits
+
+
 def stage(root, cli):
     assert root.resolve().is_relative_to(Path("build").resolve())
     with ZipFile(CARD) as z:
@@ -417,7 +490,8 @@ def stage(root, cli):
     place(b)
     sheet(b, path.parent)
     route(b)
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1 - switched slot")
+    refine_references(b)
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1b - switched slot")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)

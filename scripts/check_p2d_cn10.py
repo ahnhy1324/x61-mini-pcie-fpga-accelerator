@@ -198,7 +198,7 @@ def io_loss(mesh, decaps):
     return a[[t.index("U7.1"), t.index("R183.1")]] - a[t.index("R6.1")]
 
 
-def run_case(mesh, loads, report, case, *, gate=None):
+def run_case(mesh, loads, report, case, *, gate=None, thermal=None):
     pos, neg, rc, point, target, extra = case
     p = Bus(mesh["SLOT_3V3"], pos, rc)
     g = Bus(mesh["GND"], neg, rc)
@@ -239,6 +239,8 @@ def run_case(mesh, loads, report, case, *, gate=None):
             )
             for ref, amps in extra_return.items():
                 qg[g.idx[ref]] += amps
+            if thermal:
+                qg[g.idx['R174.2']] += iv[4]
             qg[balls] = (ballast - IQ - U9 - BIAS) / len(balls)
             qg[bucks] = iv[:3] - out
             card = -qp.sum()
@@ -253,6 +255,8 @@ def run_case(mesh, loads, report, case, *, gate=None):
             updated = feed - v @ iv
             updated[:3] -= dg[bucks]
             updated[3] -= dg[mi[0]]
+            if thermal:
+                updated[4] -= dg[g.idx['R174.2']]
             assert min(updated) > 2
             if max(abs(updated - volts)) < 1e-11:
                 break
@@ -289,6 +293,8 @@ def run_case(mesh, loads, report, case, *, gate=None):
         }
         if gate is not None:
             result[stage].update(gate.metrics(g, dg, mux, drops))
+        if thermal:
+            result[stage].update(thermal(g, dg, updated, iv))
     return {
         "pins": list(pos),
         "ground": list(neg),

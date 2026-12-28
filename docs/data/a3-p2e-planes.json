@@ -1,0 +1,680 @@
+{
+ "layout": "E.1b",
+ "reference": "D.2 local paths retained in original E.1",
+ "measured": false,
+ "excluded": "0.55 mm own via radius, PCIe and REFCLK edge at Y >= 118.05 mm",
+ "changes": {
+  "AUX_CT": [
+   {
+    "centerline_gap_mm": 0.3134842,
+    "width_mm": 0.127,
+    "projected_trace_gap_mm2": 0.042918817,
+    "edge_margin_mm": null,
+    "track_mm": 2.8885278,
+    "gap_to_plane_boundary_mm": 0.0
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": 0.127,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.011,
+    "track_mm": 2.9009545,
+    "gap_to_plane_boundary_mm": 0.0745
+   }
+  ],
+  "THERM_COLD_REF": [
+   {
+    "centerline_gap_mm": 0.1783848,
+    "width_mm": 0.127,
+    "projected_trace_gap_mm2": 0.029070182,
+    "edge_margin_mm": null,
+    "track_mm": 2.9259293,
+    "gap_to_plane_boundary_mm": 0.0
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": 0.127,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.0883615,
+    "track_mm": 2.9259293,
+    "gap_to_plane_boundary_mm": 0.1518615
+   }
+  ],
+  "THERM_HOT_REF": [
+   {
+    "centerline_gap_mm": 0.4396821,
+    "width_mm": 0.1016,
+    "projected_trace_gap_mm2": 0.044207828,
+    "edge_margin_mm": null,
+    "track_mm": 6.0052779,
+    "gap_to_plane_boundary_mm": 0.0
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": 0.1016,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.0345322,
+    "track_mm": 6.1574116,
+    "gap_to_plane_boundary_mm": 0.0853322
+   }
+  ]
+ },
+ "windows": [
+  {
+   "net": "AUX_CT",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "AUX_GATE",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "AUX_GATE",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "AUX_GATE",
+   "layer": "In2",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CARD_RUN",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CARD_RUN",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CLK_AC_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CLK_AC_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_AUX_PG",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_CORE_GROUP",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_SERDES_AUX_MONITOR",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_THERMAL_OK",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_U20_1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_U20_4",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_U8_RESET",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "CT_VIN_MONITOR",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FB_U3",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FB_U4",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FB_U4",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FB_U5",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FPGA_TX_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FPGA_TX_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FPGA_TX_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "FPGA_TX_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_RX_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_RX_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_RX_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_RX_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_TX_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_TX_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_TX_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "HOST_TX_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_AUX_2V5",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 1.3224772,
+   "CAM_mm": 1.3224772
+  },
+  {
+   "net": "KELVIN_AUX_2V5",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_IO_1V8",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_IO_1V8",
+   "layer": "In4",
+   "plane": "In6",
+   "kind": "nonadjacent_ground_projection",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_RX_1V1",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.4626,
+   "CAM_mm": 0.4626
+  },
+  {
+   "net": "KELVIN_RX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_SERDES_1V1",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.8985006,
+   "CAM_mm": 0.8985006
+  },
+  {
+   "net": "KELVIN_SERDES_2V5",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_SERDES_2V5",
+   "layer": "In4",
+   "plane": "In6",
+   "kind": "nonadjacent_ground_projection",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_TX_1V1",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.4626,
+   "CAM_mm": 0.4626
+  },
+  {
+   "net": "KELVIN_TX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "KELVIN_VIN_PROTECTED",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "PG_AUX",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "PG_AUX",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "REFCLK_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "REFCLK_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "REFCLK_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "REFCLK_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "RUN_SENSE",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_AUX_2V5",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_CORE_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_CORE_1V1",
+   "layer": "In5",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_IO_1V8",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_RX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_SERDES_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_SERDES_2V5",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_SERDES_2V5",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_TX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SENSE_VIN_PROTECTED",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "SLOT_PRIORITY_SENSE",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_COLD_REF",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_COLD_REF",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_COLD_REF",
+   "layer": "In2",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_HOT_REF",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_NTC",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "THERM_NTC",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "U2_DVDT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DM",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DM_PORT",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DM_PORT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DP",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DP_PORT",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_DP_PORT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_XI",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  },
+  {
+   "net": "USB_XO",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "KiCad_mm": 0.0,
+   "CAM_mm": 0.0
+  }
+ ]
+}

@@ -119,6 +119,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
+        "layout_revision": "E.1b",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": sum(high_speed(b).values()),
@@ -182,7 +183,7 @@ def add_start_checks(files):
         ("The 71.5 kΩ trial leaves 7.70 °C for the junction-to-sensor",
          "Allow for sensor lag, error and heating after shutdown."),
         ("difference, additional heating after trip and measurement error.",
-         "Earlier 17.45 °C     /     Control 13.65 °C     /     Later 7.70 °C"),
+         "Earlier 16.30 °C     /     Control 12.35 °C     /     Later 6.15 °C"),
     ]:
         assert svg.count(before) == 1
         svg = svg.replace(before, after)
@@ -199,12 +200,15 @@ def add_start_checks(files):
 
 
 def options(root, files, cli, card):
-    from check_p2e_cn10 import simulate
+    from check_p2e_cn10 import analyze
+    from check_p2e_cycle import extract
     from qualify_p2e_industrial import populate
 
     populate(files, cli)
     populate(files, cli, early_trip=True)
-    screen = simulate(card, root / "slot-dc")
+    populate(files, cli, bleed_pair=True)
+    extract(root / "slot-dc", card)
+    screen = analyze(root / "slot-dc", files)
     files["Checks/CN10.json"] = (json.dumps(screen, indent=1, allow_nan=False) + "\n").encode()
 
 
@@ -223,6 +227,7 @@ def finish(root, files, planes):
     d = dict(
         revision=REV,
         artwork="E.1",
+        layout_revision=cam["layout_revision"],
         release=False,
         measured=False,
         checks={k: v for k, v in cam.items() if k != "copper"},
@@ -249,6 +254,14 @@ def finish(root, files, planes):
         ",".join(FIELDS) + "\nP2E-E.1" + "," * (len(FIELDS) - 1) + "\n"
     ).encode()
     add_start_checks(files)
+    from check_p2e_cycle import add_cycle
+    add_cycle(files, root / "slot-dc")
+    from audit_card_environment import audit as environment
+    from check_p2e_planes import verify
+    board=environment(root/PCB,e1=True)
+    board["candidate"]="review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip!/"+PCB
+    verify(files,board)
+    Path("docs/data/a3-p2e-emi.json").write_text(json.dumps(board)+"\n",encoding="utf8",newline="\n")
     files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
     files["review/3d/vendor/README.md"] += (
         b"\nP2E D6 uses a simplified SOT883 clearance envelope. See Nexperia BAV70M Fig. 7.\n"
@@ -261,6 +274,10 @@ def finish(root, files, planes):
         assert [k for k in z.namelist() if k.endswith(".pdf")] == ["Drawings/P2E.pdf"]
         for name, path in [
             ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
+            ("Checks/Reference.json", Path("docs/data/a3-p2e-planes.json")),
+            ("Drawings/P2E-planes.svg", CARD.parent / "A3-P2E-planes.svg"),
+            ("Rework/PAIR-ONLY.svg", CARD.parent / "A3-P2E-pair.svg"),
+            ("Checks/Cycle.json", Path("docs/data/a3-p2e-cycle.json")),
             ("Checks/CN10.json", Path("docs/data/a3-p2e-cn10.json")),
             ("Drawings/P2E-probes.svg", CARD.parent / "A3-P2E-probes.svg"),
             ("Drawings/P2E.svg", CARD.parent / "A3-P2E.svg"),

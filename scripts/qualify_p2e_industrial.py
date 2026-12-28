@@ -1,4 +1,4 @@
-"""Validate individual -8I or earlier shutdown changes on E.1. Keep a single set of source drawings and CAM."""
+"""Validate -8I, earlier shutdown or the discharge divider on E.1. Keep a single set of source drawings and CAM."""
 
 import io
 import json
@@ -34,19 +34,54 @@ def commands(data):
     ]
 
 
-def populate(files, cli, *, early_trip=False):
-    """Change exactly one fitted reference per run."""
-    refdes = "R173" if early_trip else "U1"
-    old, new = ("57.6k 0.1%", "49.9k 0.1%") if early_trip else (C, I)
-    mpn = "RT0402BRD0749K9L" if early_trip else I
-    remove = "RT0402BRD0757K6L" if early_trip else C
+PAIR = {
+    "R173": ("57.6k 0.1%", "RT0402BRD0757K6L", "2.87k 0.1%", "RT0402BRD072K87L"),
+    "R174": ("10k 0.1%", "RT0402BRD0710KL", "499R 0.1%", "RT0402BRD07499RL"),
+}
+
+
+def exchange(raw, ref, entry):
+    old, remove, new, fit = entry
+    # Same values can exist elsewhere. Change fields on the selected reference only.
+    start = ('(property "Reference" "' + ref + '"').encode()
+    assert raw.count(start) == 1
+    pre, fields = raw.split(start)
+    marker = b'(property "Reference"'
+    fields, token, rest = fields.partition(marker)
+    val = ('(property "Value" "' + old + '"').encode()
+    assert fields.count(val) == 1 and fields.count(remove.encode()) == 2
+    fields = fields.replace(val, val.replace(old.encode(), new.encode())).replace(
+        remove.encode(), fit.encode()
+    )
+    return pre + start + fields + token + rest
+
+
+def populate(files, cli, *, early_trip=False, bleed_pair=False):
+    """Check one separate assembly at a time, without publishing duplicate hardware files."""
+    if early_trip and bleed_pair:
+        raise ValueError("R173 belongs to only one assembly")
+    changes = (
+        PAIR
+        if bleed_pair
+        else {"R173": ("57.6k 0.1%", "RT0402BRD0757K6L", "49.9k 0.1%", "RT0402BRD0749K9L")}
+        if early_trip
+        else {"U1": (C, C, I, I)}
+    )
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for name, raw in files.items():
             if name.startswith("Hardware/Card/"):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
-                if target.suffix in (".kicad_pcb", ".kicad_sch", ".kicad_sym"):
+                if bleed_pair and target.name in ("x61_accel.kicad_pcb", "thermal_window.kicad_sch"):
+                    for ref, entry in changes.items():
+                        raw = exchange(raw, ref, entry)
+                    if target.suffix == ".kicad_sch":
+                        note = b"Default R173: 59.8 C trip / 49.8 C restart (TH1)."
+                        assert raw.count(note) == 1
+                        raw = raw.replace(note, b"R173 + R174 trial. TH1 off 59.8 C / on 49.7 C.")
+                elif not bleed_pair and target.suffix in (".kicad_pcb", ".kicad_sch", ".kicad_sym"):
+                    old, remove, new, mpn = next(iter(changes.values()))
                     raw = raw.replace(remove.encode(), mpn.encode()).replace(old.encode(), new.encode())
                     if early_trip:
                         raw = raw.replace(
@@ -68,8 +103,11 @@ def populate(files, cli, *, early_trip=False):
         nets, parts = read_netlist(src / "net.xml")
         assert nets == n and len(nets) == 438
         assert p["U1"] == (C, p["U1"][1], C)
-        assert p[refdes] == (old, p[refdes][1], remove)
-        assert parts == {**p, refdes: (new, p[refdes][1], mpn)}
+        expected = dict(p)
+        for ref, (old, remove, new, mpn) in changes.items():
+            assert p[ref] == (old, p[ref][1], remove)
+            expected[ref] = (new, p[ref][1], mpn)
+        assert parts == expected
         b = pcb.LoadBoard(str(board))
         pos = {
             r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")
@@ -79,12 +117,13 @@ def populate(files, cli, *, early_trip=False):
         assert len(bom) == len(pos) == len(basepos) == 300
         assert {r["Reference"] for r in bom} == pos.keys() and not pos.keys() & {"R1", "R2"}
         assert [pos[r["Ref"]] for r in basepos] == [
-            dict(r, Val=new) if r["Ref"] == refdes else r for r in basepos
+            dict(r, Val=changes[r["Ref"]][2]) if r["Ref"] in changes else r for r in basepos
         ]
         for row in bom:
             ref = row["Reference"]
             part = b.FindFootprintByReference(ref)
-            if ref == refdes:
+            if ref in changes:
+                old, remove, new, mpn = changes[ref]
                 assert row["MPN"] == remove and row["Value"] == old
                 row.update(Value=new, MPN=mpn)
             assert not part.IsDNP() and row["Qty"] == "1"
@@ -113,6 +152,54 @@ def populate(files, cli, *, early_trip=False):
         with ZipFile(root / "plots.zip") as z:
             cams = check_ntc_cam(z, balls["balls"])
             assert cams == before["CAM"]
+        if bleed_pair:
+            from a3_ntc_thermal_model import analyze
+            from check_a3_pcie_startup import NTC_ONLY_NETS
+
+            for net, pins in NTC_ONLY_NETS.items():
+                assert {f"{a}.{b}" for a, b in nets[net]} == set(pins.split())
+            assert ("R173", "1") in nets["VIN_PROTECTED"] and ("R174", "2") in nets["GND"]
+            assert {pos[ref]["Side"] for ref in changes} == {"bottom"}
+            study = analyze(hot_divider_top_ohms=2870, hot_divider_bottom_ohms=499)
+            t = study["temperatures"]
+            assert 57.0 < t["hot_off"]["min_C"] < t["hot_off"]["max_C"] < 61.35
+            assert 49.7 < t["hot_rearm"]["nominal_C"] < 49.75
+            files["Checks/R173-R174.json"] = dump(
+                dict(
+                    artwork="E.1",
+                    changed=changes,
+                    fitted=len(pos),
+                    identical_nets=len(nets),
+                    same_artwork=paths,
+                    erc=0,
+                    drc=0,
+                    extended_drc=0,
+                    parity=0,
+                    unconnected=0,
+                    balls=balls["ball_count"],
+                    flashes=cams,
+                    release=False,
+                    measured=False,
+                    model=study,
+                )
+            )
+            files["Rework/PAIR-ONLY.csv"] = csv_text(
+                [
+                    dict(
+                        Reference=ref,
+                        Remove=v[1],
+                        Fit=v[3],
+                        Value=v[2],
+                        Side=pos[ref]["Side"],
+                        PosX_mm=pos[ref]["PosX"],
+                        PosY_mm=pos[ref]["PosY"],
+                        Usage="Bench only. Replace and verify BOTH before power. Never mix with original R173 or R174.",
+                    )
+                    for ref, v in changes.items()
+                ]
+            )
+            return
+        refdes = next(iter(changes))
         if early_trip:
             from a3_ntc_thermal_model import analyze
             from check_a3_pcie_startup import NTC_ONLY_NETS

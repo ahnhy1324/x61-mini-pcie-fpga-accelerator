@@ -192,7 +192,13 @@ class Measurements:
                 'nearest_plane_via_euclidean_mm':rounded(min((math.dist(xy(pad.GetPosition()),q) for q in connected),default=math.inf)),
                 'meaning':'Saved copper graph to a via with positive ring contact to a same-layer GND copper component supported by saved fill. Includes physical GND tracks/pads/vias and excludes drilled interiors; no inductance or ESD-current rating inferred.'}
 
-def audit(path):
+def audit(path, *, e1=False):
+    def classify(net):
+        if e1 and net in ("THERM_NTC", "THERM_HOT_REF", "THERM_COLD_REF", "RUN_SENSE", "PG_AUX"):
+            return "supervisor_sense"
+        if e1 and net in ("AUX_CT", "AUX_GATE", "U2_DVDT", "CARD_RUN"):
+            return "supervisor_timing"
+        return group_name(net)
     raw=path.read_bytes();b=p.LoadBoard(str(path));profile=card_profile(b);m=Measurements(b);findings=[]
     # Read the actual stack dielectric values; no global guessed separation.
     dielectric={int(i):float(t) for i,t in re.findall(r'\(layer "dielectric (\d+)"\s*\(type "[^"]+"\)\s*\(thickness ([0-9.]+)\)',raw.decode())}
@@ -207,7 +213,7 @@ def audit(path):
         row.update(positive_ground_copper_area_mm2=rounded(shape.area),positive_ground_copper_regions=len(polygon_parts(shape)),
                    ground_copper_outside_saved_zone_mm2=rounded(shape.difference(m.planes[b.GetLayerID(row['layer'])]).area))
     sw=[];distances=[]
-    sensitive=sorted({net for net,_ in m.items if group_name(net)})
+    sensitive=sorted({net for net,_ in m.items if classify(net)})
     for net in SW_NAMES:
         rows=[]
         for layer in m.layers:
@@ -219,7 +225,7 @@ def audit(path):
                          'geometry':mapping(g)})
             for s in sensitive:
                 d=m.distance(net,s,layer)
-                if d:d['sensitive_group']=group_name(s);distances.append(d)
+                if d:d['sensitive_group']=classify(s);distances.append(d)
         u={'SW_U4':'U4','SW_U3':'U3','SW_U5':'U5','USB_BUCK_SW':'U32'}[net];f=b.FindFootprintByReference(u)
         own_fb=None
         if u!='U32':
@@ -228,6 +234,17 @@ def audit(path):
             if not a.is_empty and not z.is_empty:own_fb={'net':'FB_'+u,'package_body_exclusion_mm':[cx-.75,cy-.75,cx+.75,cy+.75],'outside_body_clearance_mm':rounded(a.distance(z))}
         sw.append({'net':net,'layers':rows,'via_count':sum(short(v)==net for v in m.vias),'own_feedback_outside_package':own_fb})
     distances.sort(key=lambda q:q['edge_clearance_mm'])
+    if e1:
+        pg=m.geometry("PG_AUX",p.F_Cu)
+        sw5=m.geometry("SW_U5",p.F_Cu)
+        x,y=xy(b.FindFootprintByReference("U5").GetPosition())
+        region=box(x-.75,y-.75,x+.75,y+.75)
+        ports=[copper(m.pad("U5",i),p.F_Cu) for i in ("2","5")]
+        rec=next(row for row in distances if row["net2"]=="PG_AUX" and row["net1"]=="SW_U5")
+        assert all(pad.buffer(1e-6).covers(Point(*pt)) for pad,pt in zip(ports[::-1],rec["nearest_points_mm"]))
+        rec["pin_gap_mm"]=rounded(ports[0].distance(ports[1]))
+        rec["package_exclusion_mm"]=list(region.bounds)
+        rec["outside_body_clearance_mm"]=rounded(pg.difference(region).distance(sw5.difference(region)))
     loops=[]
     for u,cin,vin,gnd in [('U4','C7','6','4'),('U3','C11','6','4'),('U5','C16','6','4'),('U32','C132','2','1')]:
         vp,gp,cp,cg=m.pad(u,vin),m.pad(u,gnd),m.pad(cin,'1'),m.pad(cin,'2');layer=p.B_Cu if vp.IsOnLayer(p.B_Cu) else p.F_Cu
@@ -288,12 +305,12 @@ def audit(path):
             line=union_all([LineString([xy(t.GetStart()),xy(t.GetEnd())]) for t in tracks]);ref=references[layer];plane=m.reference_copper[ref];zone=m.planes[ref]
             own_vias=union_all([Point(*xy(v.GetPosition())).buffer(.55) for v in m.vias if short(v)==net])
             # Explicit Mini Card edge-launch review window from existing HS design.
-            edge=box(99,118.05,131,122) if group_name(net) in ('PCIe_data','REFCLK') else Polygon()
+            edge=box(99,118.05,131,122) if classify(net) in ('PCIe_data','REFCLK') else Polygon()
             launches=union_all([own_vias,edge]);outside=line.difference(plane).difference(launches)
             is_adjacent=layer in adjacent;spacing=h.get(layer)
             width=max(mm(t.GetWidth()) for t in tracks);window=line.buffer(width/2+(3*spacing if is_adjacent else 0)).difference(launches)
             missing=window.difference(plane)
-            row={'net':net,'group':group_name(net),'signal_layer':b.GetLayerName(layer),'reference_layer':b.GetLayerName(ref),
+            row={'net':net,'group':classify(net),'signal_layer':b.GetLayerName(layer),'reference_layer':b.GetLayerName(ref),
                  'reference_relationship':'adjacent_ground' if is_adjacent else 'nonadjacent_ground_projection',
                  'reference_geometry':'Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.',
                  'dielectric_mm':spacing,'trace_length_mm':rounded(line.length),'raw_centerline_without_plane_mm':rounded(line.difference(plane).length),
@@ -306,6 +323,13 @@ def audit(path):
                  'window_definition':('Trace copper width +3x actual adjacent dielectric each side; spatial screening only, not an EMI or impedance pass threshold.' if is_adjacent else 'Actual trace-width projection only. Another copper layer intervenes; no adjacent 3h reference or impedance pass is assigned.'),
                  'excluded_launches':'Own signal via radius0.55mm; PCIe/REFCLK Mini Card edge Y>=118.05mm. Raw gaps above are not hidden.',
                  'missing_centerline_geometry':mapping(outside),'missing_window_geometry':mapping(missing)}
+            if e1 and is_adjacent and outside.length>1e-6:
+                # Project the actual non-ground shapes on the reference layer.
+                # No clearance or electrical connectivity is inferred between layers.
+                row['nearby_reference_copper']=[
+                    dict(net=name,kind=tag.partition('@')[0],distance_mm=rounded(outside.distance(g)),geometry=mapping(g.intersection(outside.buffer(.9))))
+                    for (name,l),items in m.items.items() if l==ref and name!='GND'
+                    for tag,g in items if outside.distance(g)<.235]
             if not is_adjacent:
                 a,z=sorted((order.index(b.GetLayerName(layer)),order.index(b.GetLayerName(ref))));intervening=order[a+1:z];screen=[]
                 for name in intervening:
@@ -326,7 +350,7 @@ def audit(path):
         if not row['track_path_to_connected_plane_via']:findings.append({'priority':'resolve_before_final_routing' if row['ref'] in ('D4','C108') else 'inspect','topic':'ground_connection_not_resolved','ref':row['ref'],'pin':row['pin'],'position_mm':row['pad_mm'],'detail':'No same-side copper graph to a GND-plane-contacting via resolved; inspect actual tracks, filled zone and through-pad connectivity. Do not claim ESD/crystal ground completion from Euclidean proximity alone.'})
     esd_dist=[]
     for group1,group2 in [('crystal','USB2'),('crystal','REFCLK')]:
-        rows=[m.distance(a,z,l) for a in sensitive if group_name(a)==group1 for z in sensitive if group_name(z)==group2 for l in m.layers]
+        rows=[m.distance(a,z,l) for a in sensitive if classify(a)==group1 for z in sensitive if classify(z)==group2 for l in m.layers]
         rows=[q for q in rows if q]
         if rows:esd_dist.append({'group1':group1,'group2':group2,**min(rows,key=lambda q:q['edge_clearance_mm'])})
     shells=[]
@@ -369,7 +393,7 @@ def audit(path):
               for v in m.vias if short(v)=='GND' and shape.covers(Point(*xy(v.GetPosition()))) and v.IsOnLayer(layer)]
         thermal.append({'ref':ref,'pad':pin,'ground_land_area_mm2':rounded(shape.area),'ground_vias_with_center_in_land':vias,
                         'meaning':'Geometry only: soldered EP and filled/capped via process must be checked separately. Via count/area does not establish junction temperature or thermal resistance.'})
-    unrouted=[{'net':net,'group':group_name(net),'pad_count':sum(len(v) for (ref,pin),v in m.pads.items() if short(v[0])==net)}
+    unrouted=[{'net':net,'group':classify(net),'pad_count':sum(len(v) for (ref,pin),v in m.pads.items() if short(v[0])==net)}
               for net in sensitive if not any(short(t)==net for t in m.tracks)]
     if unrouted:findings.append({'priority':'final_route_audit_pending','topic':'sense_routes_not_present','nets':[x['net'] for x in unrouted],
                                 'detail':'Pads can be measured, but complete routed isolation/reference continuity cannot yet be assessed.'})
@@ -386,10 +410,11 @@ def audit(path):
     counts={'tracks':len(m.tracks),'vias':len(m.vias),'footprints':len(b.GetFootprints()),'copper_layers':b.GetCopperLayerCount()}
     outline=p.SHAPE_POLY_SET();assert b.GetBoardPolygonOutlines(outline),'Board outline cannot be polygonized'
     board_shape=polyset(outline)
-    visible_copper=[{'net':net,'group':group_name(net),'layer':b.GetLayerName(layer),
+    visible_copper=[{'net':net,'group':classify(net),'layer':b.GetLayerName(layer),
                      'track_count':sum(short(t)==net and t.GetLayer()==layer for t in m.tracks),'geometry':mapping(m.geometry(net,layer))}
                     for net in sensitive for layer in m.layers if not m.geometry(net,layer).is_empty]
     overview_refs={'U1','U3','U4','U5','U11','U12','U13','U20','U21','U32','U42','U44','U45','TH1','J3','D4','Y1','C107','C108','L1','L2','L3','L4'}
+    if e1: overview_refs.update(("R173", "R174", "U46","U47","U48", "D6", "U2", "R185"))
     anchors=[{'ref':f.GetReference(),'value':f.GetValue(),'position_mm':xy(f.GetPosition()),
               'layer':'B.Cu' if f.IsFlipped() else 'F.Cu'} for f in b.GetFootprints() if f.GetReference() in overview_refs]
     result={'schema_version':2,'date':datetime.now().astimezone().date().isoformat(),'status':'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION',
@@ -421,17 +446,22 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--candidate', type=Path, help='Audit another saved PCB instead of the current NTC RFQ')
     ap.add_argument('--output', type=Path, default=ROOT/'docs/emi-noise-layout.json')
+    ap.add_argument('--p2e', action='store_true', help='Use E.1 artwork and include thermal and sequencing nodes')
     args=ap.parse_args()
+    if args.p2e:
+        NTC_RFQ = 'review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip'
+        if args.output == ROOT/'docs/emi-noise-layout.json':
+            args.output = ROOT/'docs/data/a3-p2e-emi.json'
     if args.candidate:
-        data = audit(args.candidate)
+        data = audit(args.candidate, e1=args.p2e)
     else:
         with TemporaryDirectory(prefix='a3-ntc-emi-') as folder:
             native = Path(folder) / Path(NTC_PCB).name
             with ZipFile(ROOT / NTC_RFQ) as archive:
                 native.write_bytes(archive.read(NTC_PCB))
-            data = audit(native)
+            data = audit(native, e1=args.p2e)
         data['candidate'] = NTC_RFQ + '!/' + NTC_PCB
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
+    args.output.write_text(json.dumps(data, indent=None if args.p2e else 2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'candidate_sha256':data['candidate_sha256'],'counts':data['counts'],'findings':data['findings'],
                       'nearest_sw_sensitive':data['switch_to_sensitive_clearance'][:4],'local_ground_returns':[{k:q[k] for k in ['ref','pin','track_path_to_connected_plane_via']} for q in data['local_ground_returns']]},indent=2))

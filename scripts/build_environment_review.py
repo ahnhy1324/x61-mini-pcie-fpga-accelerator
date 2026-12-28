@@ -117,6 +117,8 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
     if candidate_actual is not None:
         assert candidate_actual == emi['candidate_sha256'], 'Audit candidate has changed: refresh the audit JSON before building'
     stack = reference_display(candidate, emi)
+    if packaged:
+        stack['source'] = emi['candidate']
     live_path = live_path or ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
     live_hash = sha(live_path) if live_path.is_file() else None
     assert live_hash, 'Current live PCB is required for an explicit build-time freshness comparison'
@@ -152,6 +154,22 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template_path = ROOT / 'scripts/environment_template.html'
     template = template_path.read_text(encoding='utf-8')
+    if 'A3-NTC-RAMP-R4-P2E.zip!/' in emi['candidate']:
+        hits = [x for x in emi['sensitive_reference_plane_windows']
+                if x['centerline_gap_outside_explicit_launches_mm']>0]
+        assert len(emi['sensitive_reference_plane_windows'])==77
+        assert all(x['net'] in ('KELVIN_RX_1V1','KELVIN_TX_1V1','KELVIN_SERDES_1V1','KELVIN_AUX_2V5')
+                   and x['signal_layer']=='F.Cu' and x['reference_layer']=='In1.Cu' for x in hits)
+        assert not any(x['group'] in ('USB2','REFCLK','PCIe_data') for x in hits)
+        references = json.loads((ROOT/'docs/data/a3-p2e-planes.json').read_bytes())
+        gaps = {(r['net'],r['layer']+'.Cu') for r in references['windows'] if r['CAM_mm']>0.00001}
+        assert gaps=={(x['net'],x['signal_layer']) for x in hits}
+        nearest = emi['switch_to_sensitive_clearance'][0]
+        assert (nearest['net1'],nearest['net2'],nearest['pin_gap_mm'],nearest['outside_body_clearance_mm']) == ('SW_U5','PG_AUX',.2,1.5)
+        from measure_p2e_thermal import PROFILES
+        for profile in ('ntc_57k6','ntc_71k5','p2e_49k9'):
+            low,high=PROFILES[profile]
+            assert f'{low:.2f}°C 미만</td><td>{75-high:.2f}°C' in template
     assert template.count('@@DATA@@') == 1
     # Keep the page offline. Linked board images are local review artifacts.
     assert not re.search(r'<(?:script|iframe|link)\b[^>]*(?:src|href)=', template, re.I)
@@ -194,7 +212,7 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--emi', type=Path, default=ROOT / 'docs/emi-noise-layout.json')
+    ap.add_argument('--emi', type=Path, default=ROOT / 'docs/data/a3-p2e-emi.json')
     ap.add_argument('--thermal', type=Path, default=ROOT / 'docs/thermal-environment-calculation.json')
     ap.add_argument('--live', type=Path, help='Compare against a specific PCB instead of the audited archive')
     ap.add_argument('--output', type=Path, default=ROOT / 'review/environment.html')

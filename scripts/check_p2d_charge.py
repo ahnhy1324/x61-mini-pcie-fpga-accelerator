@@ -116,12 +116,13 @@ def wiring(files):
     return dict(card=card, rig=rig, verified=checks, card_NPTH_mm=holes)
 
 
-def capacity(mesh, rig, area):
+def capacity(mesh, rig, area, *, gate=None, divider_W=0):
     """Fixed input current implies a fixed U2 output in network(). Bound every port drop
-    by its worst transfer coefficient, allowing any nonnegative split between four loads."""
+    by its worst transfer coefficient, allowing nonnegative splits across all modeled loads."""
     target = REFERENCE_MA / 1000
-    state = network(mesh, rig, area, FINGERS, np.full(5, 0.075), True)[0]
-    load = target - sum(rig["local_ports_A"]) - AUXILIARY - LED - DIVIDER - MUX_IQ
+    state = network(mesh, rig, area, FINGERS, np.full(5, 0.075), True, gate=gate)[0]
+    led, divider = (LED, DIVIDER) if gate is None else (gate.led + gate.selected_A, gate.divider)
+    load = target - sum(rig["local_ports_A"]) - AUXILIARY - led - divider - MUX_IQ
     src = 3.361575
 
     def solve(port):
@@ -137,11 +138,14 @@ def capacity(mesh, rig, area):
         assert abs(q["total_A"] - target) < 1e-10
         return q["U2_OUT_V"]
 
-    ports = [solve(i) for i in range(4)]
+    count = 5 if divider_W else 4
+    ports = [solve(i) for i in range(count)]
     assert max(ports) - min(ports) < 1e-9
-    z = np.asarray(mesh[str(area)][VIN]["transfer_mOhm"])[:4, :4] * 0.001
+    z = np.asarray(mesh[str(area)][VIN]["transfer_mOhm"])[:count, :count] * 0.001
     volts = min(ports) - z.max(axis=1) * load
-    spare = load - sum(OVERHEAD / 4 / volts)
+    spare = load - sum(OVERHEAD / 4 / volts[:4])
+    if divider_W:
+        spare -= divider_W / volts[4]
     return dict(
         input_A=target,
         converter_and_other_A=load,

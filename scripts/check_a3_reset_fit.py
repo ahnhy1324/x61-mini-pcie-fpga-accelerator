@@ -46,13 +46,16 @@ def build(kicad_python, *, d2=False, e1=False):
     count = 300 if e1 else 296 if d2 else 295
     if d2 or e1:
         with ZipFile(path) as z:
-            assert json.loads(z.read("Checks/CAM.json"))["artwork"] == ("E.1" if e1 else "D.2")
+            cam=json.loads(z.read("Checks/CAM.json"))
+            assert cam["artwork"] == ("E.1" if e1 else "D.2")
+            if e1:
+                assert cam["layout_revision"]=="E.1b"
     with TemporaryDirectory() as directory, ZipFile(M1) as probe:
         folder = Path(directory)
         data = folder / "native.json"
         q = analyze(kicad_python, data, engineering_package=path)
         report = examine(folder, path, data, unchanged_maxima=retained_envelopes(path, prefix))
-        report["revision"] = "A3 R4.10-P2E · E.1" if e1 else "A3 R4.10-P2D · D.2" if d2 else "A3 R4.10-P2C"
+        report["revision"] = "A3 R4.10-P2E · E.1b" if e1 else "A3 R4.10-P2D · D.2" if d2 else "A3 R4.10-P2C"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))["revision"]
         assert report["probe_revision"] == "M1.2"
         assert q["fitted"] == report["step_models_compared"] == count

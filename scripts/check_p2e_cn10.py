@@ -115,7 +115,7 @@ def rows_from_card(code):
         return rows(z.read("Assembly/P2D-" + code + ".csv"))
 
 
-def bench(m, gate, lev, loads):
+def bench(m, gate, lev, loads, *, cutoff_mA=500):
     from build_b1_14 import DEST
     from build_b1_14_monitor import DEST as monitor
     from check_a3_ntc_slot import FINGERS, network
@@ -144,17 +144,19 @@ def bench(m, gate, lev, loads):
             last = loads[key.split("+")[-1]][0]
             assert amp(watts) > 500
             # Fraction of the previous rail's charging power that can remain when the next rail starts.
-            if amp(last) >= 500:
-                q["tail_at_500mA"] = None
+            if amp(last) >= cutoff_mA:
+                q["tail_at_cutoff"] = None
             else:
                 lo, hi = 0.0, 1.0
                 for _ in range(25):
                     mid = (lo + hi) / 2
-                    if amp(last + mid * (watts - last)) >= 500:
+                    if amp(last + mid * (watts - last)) >= cutoff_mA:
                         hi = mid
                     else:
                         lo = mid
-                q["tail_at_500mA"] = lo
+                q["tail_at_cutoff"] = lo
+        if cutoff_mA == 500 and "tail_at_cutoff" in q:
+            q["tail_at_500mA"] = q.pop("tail_at_cutoff")
         out[key] = q
     return out
 
@@ -171,13 +173,13 @@ def analyze(folder, files):
         gate = Gate(m)
         rigs[lev] = bench(m, gate, lev, loads)
         residual = max(
-            [v["residual_A"] for k, v in m.items() if k != "metal"]
+            [v["residual_A"] for k, v in m.items() if k not in ("metal", "hot")]
             + [m["metal"]["VIN_PROTECTED"]["residual_A"]]
         )
         assert residual < 1e-6
         copper[lev] = dict(
             residual_A=residual,
-            vertices={k: v["vertices"] for k, v in m.items() if k != "metal"},
+            vertices={k: v["vertices"] for k, v in m.items() if k not in ("metal", "hot")},
             path_mOhm={k: m[k]["mOhm"] for k in (SLOT, SENSE, EN)},
             sense_trace_uV=gate.sense_drop * 1e6,
             en_trace_uV=gate.en_drop * 1e6,
@@ -212,6 +214,7 @@ def analyze(folder, files):
     test = thermal(cold_top_ohms=4750, cold_bottom_ohms=11000, ntc_beta=(4000, 4354.11))
     return dict(
         board="P2E E.1",
+        layout_revision=json.loads(files["Checks/CAM.json"])["layout_revision"],
         mpn="LFE5UM-25F-8BG381C",
         measured=False,
         release=False,

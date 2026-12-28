@@ -6,9 +6,14 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from check_a3_thermal_captures import NTC_COLUMNS, NTC_PROFILES, assess_row
+from check_a3_thermal_captures import NTC_COLUMNS, assess_row
 
-PROFILES = {**NTC_PROFILES, "p2e_49k9": (Decimal("53.50"), Decimal("57.55"))}
+PROFILES = {
+    "ntc_57k6": (Decimal("55.90"), Decimal("62.65")),
+    "ntc_71k5": (Decimal("61.15"), Decimal("68.85")),
+    "pair_2870_499": (Decimal("55.85"), Decimal("62.65")),
+    "p2e_49k9": (Decimal("52.45"), Decimal("58.70")),
+}
 
 
 def review(path):

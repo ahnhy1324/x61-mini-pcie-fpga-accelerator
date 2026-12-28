@@ -72,17 +72,22 @@ def solve_corner(vin, resistors, low_drop, high_drop, errors, beta, r25):
 
 
 def analyze(*, hot_feedback_ohms=RESISTORS['R172'][2], hot_divider_top_ohms=RESISTORS['R173'][2],
-            cold_top_ohms=RESISTORS['R175'][2], cold_bottom_ohms=RESISTORS['R176'][2],
-            ntc_beta=(4207.5, 4354.11)):
+            hot_divider_bottom_ohms=RESISTORS['R174'][2], cold_top_ohms=RESISTORS['R175'][2],
+            cold_bottom_ohms=RESISTORS['R176'][2],
+            ntc_beta=(4207.5, 4354.11), rt_heat=False, hot_extra_v=0.):
     voltages = (2.667, 3.597)
     nominal_resistors = {ref: RESISTORS[ref][2] for ref in tuple(RESISTORS)[:7]}
-    nominal_resistors.update(R172=hot_feedback_ohms, R173=hot_divider_top_ohms,
+    nominal_resistors.update(R172=hot_feedback_ohms, R173=hot_divider_top_ohms, R174=hot_divider_bottom_ohms,
                              R175=cold_top_ohms, R176=cold_bottom_ohms)
     tolerances = {ref: .017 if ref == 'R172' else .0035 for ref in nominal_resistors}
+    if rt_heat:
+        for ref in ('R167', 'R173', 'R174', 'R175', 'R176', 'R177'):
+            tolerances[ref] = .001 + 65 * 25e-6 + .005 + .05 / nominal_resistors[ref]
     limits = [(value * (1-tolerances[ref]), value * (1+tolerances[ref]))
               for ref, value in nominal_resistors.items()]
     ntc_r = (99e3, 101e3)
-    input_errors = tuple(product((-.006, .006), (-.006, .006),
+    hot_error = .006 + hot_extra_v
+    input_errors = tuple(product((-hot_error, hot_error), (-.006, .006),
                                  (-2.4e-9, 2.4e-9), (-1.2e-9, 1.2e-9), (-1.2e-9, 1.2e-9)))
     corners = [solve_corner(vin, r, vlow, vdrop, error, beta, r25)
                for vin, r, vlow, vdrop, error, beta, r25 in product(
