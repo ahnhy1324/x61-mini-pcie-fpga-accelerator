@@ -192,6 +192,8 @@ def screen(folder, files):
     report, bank = baseline(files)
     with ZipFile(CARD) as z:
         _, x = model(z)
+    from p2e_s1 import update_model
+    update_model(x)
     data = json.loads(files["Checks/CN10.json"])
     assert data["fixture"] == "B1.14-ME"
     pair = json.loads(files["Checks/R173-R174.json"])

@@ -23,7 +23,7 @@ PORTS = {
 
 def collect(card=CARD):
     with ZipFile(card) as z, TemporaryDirectory() as tmp:
-        assert json.loads(z.read("Checks/CAM.json"))["artwork"] == "D.2"
+        assert json.loads(z.read("Checks/CAM.json"))["artwork"] in ("D.2", "E.1")
         path = Path(z.extract("Hardware/Card/x61_accel.kicad_pcb", tmp))
         z.extract("Hardware/Card/x61_accel.kicad_pro", tmp)
         board = pcbnew.LoadBoard(str(path))

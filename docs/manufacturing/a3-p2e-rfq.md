@@ -5,7 +5,8 @@ Please review this single 8-layer card for PCB fabrication and two-sided assembl
 ## Files and population
 
 - Use the E.1h project and its matching CAM directory. There are 15 Gerber layers, one plated drill file and one nonplated drill file. Use absolute metric coordinates. XY below follows CAM with negative Y. The drill comparison in `Checks/Drill-screen.json` uses positive Y down, as in KiCad.
-- Use `Assembly/P2E-BOM.csv` and `Assembly/P2E-CPL.csv` only. There are 300 placements, 88 top and 212 bottom, with 111 distinct ordering codes. U1 is LFE5UM-25F-8BG381C. Fit R173 at 57.6 kΩ and R174 at 10 kΩ. Exclude R1, R2 and C166. Leave their copper and mask openings for bench rework. J1, J2, the test pads and seven Kelvin bridges are PCB features. The industrial U1 and rework alternatives are separate studies.
+- Quote S1 as a set. R139 is 120 ohm, R180 is 390 kohm, R181 and R182 are 430 kohm. R104 and R110 require 10 ppm/K. Do not substitute by resistance alone. The resistor shopping list is a subset of the placements, not an extra order.
+- Use `Assembly/P2E-BOM.csv` and `Assembly/P2E-CPL.csv` only. There are 300 placements, 88 top and 212 bottom, with 113 distinct ordering codes. U1 is LFE5UM-25F-8BG381C. Fit R173 at 57.6 kΩ and R174 at 10 kΩ. Exclude R1, R2 and C166. Leave their copper and mask openings for bench rework. J1, J2, the test pads and seven Kelvin bridges are PCB features. The industrial U1 and rework alternatives are separate studies.
 - The assembly stencil pair in `Assembly/Stencil-Review/` matches the two CAM paste layers. Use a single pair. Review 80 µm foil and quote a process for U2 TPS259470ARPWR. See `Checks/stencil.json`. The 12 U2 openings are 0.782 mm from the nearest other opening. Return the proposed step clearance or alternative process, paste volume, joint acceptance criteria and SPI report. Include X-ray of U1 and the bottom-terminated devices.
 
 ## Profile, copper and plating

@@ -41,17 +41,11 @@ TIERS = {
         "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS3895ADRYR?qs=m3hcUkkclSPvYyX4jp1yqA%3D%3D",
     ),
     "BAV70M,315": ([[1, 0.22], [10, 0.134]], DK + "nexperia-usa-inc/BAV70M-315/1966137"),
-    "RNCF0402TKY2K00": (
-        [[1, 1.76], [10, 1.459], [25, 1.354]],
-        DK + "stackpole-electronics-inc/RNCF0402TKY2K00/7721876",
-    ),
     "LTC6995IS6-2#TRMPBF": ([[1, 5.76], [10, 4.404]], ADI + "LTC6995IS6-2-TRMPBF/3913086"),
     "LTC6994IS6-1#TRMPBF": ([[1, 6.28], [10, 4.818]], ADI + "LTC6994IS6-1-TRMPBF/2399242"),
 }
-R12_SOURCE = "https://www.mouser.co.uk/en/ProductDetail/SEI-Stackpole/RNCF0402TKW3K09?qs=IPgv5n7u5QY16dlaMm7EHQ%3D%3D"
 # Explicit estimating ranges, never substitute these parts in the BOM.
 RANGES = {
-    "RNCF0402TKW3K09": (1.50, 4),
     "SSM3K15ACT,L3F": (0.10, 0.55),
     "GRM0335C1E271GA01D": (0.05, 0.3),
     "GRM0335C1H221GA01D": (0.05, 0.3),
@@ -134,16 +128,22 @@ def catalog():
     }
     for k, v in (b1["passive_unit_price_allowances_usd"] | RANGES).items():
         allowances[k] = (v, None)
-    for v in ntc["reel_only_offers"]:
-        offers[v["mpn"]] = ([[1, v["unit_usd"]]], v["source"], "pro_rata_only", 1, 1)
-    return offers, anchors, allowances, ntc["reel_only_offers"]
+    from p2e_s1 import EXPECTED
+
+    info = json.loads((DATA / "p2e-resistor-sourcing.json").read_bytes())
+    assert set(info["parts"]) == set(EXPECTED.values())
+    for k, v in info["parts"].items():
+        assert k in v["source"] and v["tiers_usd"][0][0] == 1
+        assert v["stock_snapshot"] >= max(QUANTITIES) * list(EXPECTED.values()).count(k)
+        offers[k] = (v["tiers_usd"], v["source"], "DigiKey_CT_" + info["reviewed"], 1, 1)
+    return offers, anchors, allowances
 
 
 def price(k, n, offers, anchors, allowances):
     if k in offers:
         tiers, source, status, minimum, multiple = offers[k]
         order, rate, total = line_price(tiers, n, minimum, multiple)
-        basis = "reel_share" if status == "pro_rata_only" else "mpn_snapshot"
+        basis = "mpn_snapshot"
         return dict(
             basis=basis,
             source=source,
@@ -163,7 +163,7 @@ def price(k, n, offers, anchors, allowances):
 
 
 def calculate():
-    offers, anchors, allowances, reels = catalog()
+    offers, anchors, allowances = catalog()
     fees = read("assembly-cost-model.json")["fee_assumptions"]
     quotes = read("quote-observations.json")["quotes"]
     out = dict(
@@ -171,13 +171,11 @@ def calculate():
         release=False,
         currency="USD",
         boards={},
-        reels=reels,
         u1_tray_example=dict(
             quantity=90,
             usd=4067.91,
             source=DK + "lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097",
         ),
-        r12_reel_example=dict(quantity=1000, gbp=1170, source=R12_SOURCE),
         fee_url="https://jlcpcb.com/help/article/pcb-assembly-price",
     )
     for board, (_, _, qid, _) in SOURCES.items():
@@ -211,12 +209,13 @@ def calculate():
                 prices=prices,
             )
             if board == "E.1h":
-                extra = sum(usd(v["basket_usd"]) - usd(prices[v["mpn"]]["usd"][0]) for v in reels)
-                lot["full_three_reels"] = [float(x + extra) for x in subtotal]
+                from p2e_s1 import EXPECTED
+
+                assert all(refs[r] == m for r, m in EXPECTED.items())
+                lot["resistors_usd"] = float(sum(usd(prices[k]["usd"][0]) for k in set(EXPECTED.values())))
                 lot["tray_delta"] = float(
                     usd(out["u1_tray_example"]["usd"]) - usd(prices[refs["U1"]]["usd"][0])
                 )
-                lot["r12_deduction"] = prices[refs["R12"]]["usd"]
             lots.append(lot)
         out["boards"][board] = dict(
             fitted=len(refs),
@@ -245,11 +244,17 @@ def summary():
             )
             assert sum(len(v["refs"]) for v in lines.values()) == len(refs)
             if board == "E.1h":
-                excess = sum(usd(v["basket_usd"]) - usd(lines[v["mpn"]]["usd"][0]) for v in data["reels"])
-                assert [usd(v) for v in lot["full_three_reels"]] == [
-                    usd(v) + excess for v in lot["subtotal"]
-                ]
-                assert lot["r12_deduction"] == lines[refs["R12"]]["usd"]
+                from p2e_s1 import EXPECTED
+
+                assert all(refs[r] == m for r, m in EXPECTED.items())
+                assert all(
+                    lines[k]["units"] == lines[k]["needed"]
+                    and lines[k]["snapshot_note"].startswith("DigiKey_CT_")
+                    for k in set(EXPECTED.values())
+                )
+                assert sum(usd(lines[k]["usd"][0]) for k in set(EXPECTED.values())) == usd(
+                    lot["resistors_usd"]
+                )
                 assert usd(lot["tray_delta"]) == usd(data["u1_tray_example"]["usd"]) - usd(
                     lines[refs["U1"]]["usd"][0]
                 )
@@ -261,8 +266,62 @@ def summary():
     return data["boards"]
 
 
+def shopping(data):
+    from p2e_s1 import EXPECTED
+
+    src = json.loads((DATA / "p2e-resistor-sourcing.json").read_bytes())
+    lots = data["boards"]["E.1h"]["lots"]
+    with ZipFile(ROOT / "review" / SOURCES["E.1h"][0]) as z:
+        bom = {
+            r["Reference"]: r
+            for r in csv.DictReader(io.StringIO(z.read("Assembly/P2E-BOM.csv").decode("utf-8-sig")))
+        }
+    sheet = io.StringIO()
+    w = csv.writer(sheet, lineterminator="\n")
+    w.writerow(
+        [
+            "E.1h S1 references",
+            "Value",
+            "MPN",
+            "Package",
+            "Vendor",
+            "Pack",
+            "MOQ",
+            "Stock snapshot",
+            "Review date",
+            "Per board",
+        ]
+        + [f"{n} boards {s}" for n in QUANTITIES for s in ("qty", "USD/unit", "USD")]
+        + ["URL"]
+    )
+    for mpn in sorted(set(EXPECTED.values())):
+        q = src["parts"][mpn]
+        lines = [lot["prices"][mpn] for lot in lots]
+        refs = sorted(lines[0]["refs"], key=lambda r: int(r[1:]))
+        assert {r for r, k in EXPECTED.items() if k == mpn} == set(refs)
+        row = bom[refs[0]]
+        w.writerow(
+            [
+                " ".join(refs),
+                row["Value"],
+                mpn,
+                row["Footprint"].split("_")[-2],
+                src["supplier"],
+                src["pack"],
+                src["minimum"],
+                q["stock_snapshot"],
+                src["reviewed"],
+                len(refs),
+            ]
+            + [v for line in lines for v in (line["units"], line["unit"], f"{line['usd'][0]:.2f}")]
+            + [q["source"]]
+        )
+    return sheet.getvalue().encode("utf-8-sig")
+
+
 if __name__ == "__main__":
     OUTPUT.write_text(
         json.dumps(calculate(), indent=1, ensure_ascii=False) + "\n", encoding="utf8", newline="\n"
     )
+    (ROOT / "docs/manufacturing/p2e-resistors.csv").write_bytes(shopping(json.loads(OUTPUT.read_bytes())))
     print(json.dumps(summary(), indent=1))

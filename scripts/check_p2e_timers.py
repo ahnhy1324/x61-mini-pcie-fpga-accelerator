@@ -39,6 +39,8 @@ def evaluate(files, proof):
     bank["mux"]["uF"] += 0.1
     with ZipFile(CARD) as z:
         _, x = model(z)
+    from p2e_s1 import update_model
+    update_model(x)
     therm = json.loads(files["Checks/E1.json"])["thermal"]["57k6"]["model"]
     profiles = {}
     for key, refs in {"default": (), **TRIALS, "excluded_820": ()}.items():

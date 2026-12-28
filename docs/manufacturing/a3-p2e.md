@@ -1,6 +1,8 @@
 # P2E E.1h · X61 WWAN 절전 전원과 열 차단점 조정
 
-E.1h는 E.1g와 같은 8층, 회로, 부품 배치, 홀 수와 지름으로 비아 644개의 최소 랜드를 넓혔다. U2.8의 접지 비아를 패드에서 빼고 C23 부근의 SerDes 감지선을 포함해 23개 넷을 정리했다. ZIP의 `Drawings/P2E-spacing.svg`는 실제 거버와 드릴에서 읽은 18곳의 확대도다. 실장과 회로 시험 CSV에는 E.1 표기를 쓴다. `Drawings/P2E-planes.svg`와 `Checks/Reference.json`에 D.2와 비교한 77개 구간의 거버 판독 결과가 있다. [변경 내용과 실물 확인 항목](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/emi-noise-layout.md)
+**S1 소량 조립**은 전원·감시 저항 18곳을 변경했다. [저항별 계산과 시험 조건](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-resistors.md)은 ZIP의 `P2E-resistors.md`와 같다. 기본 BOM·CPL은 300개 실장, 113품번이다. R139 120 Ω과 R180 390 kΩ, R181·R182 430 kΩ을 함께 적용한다. 이전 부품표와 섞지 않는다.
+
+E.1h는 E.1g와 같은 8층, 부품 배치, 홀 수와 지름으로 비아 644개의 최소 랜드를 넓혔다. U2.8의 접지 비아를 패드에서 빼고 C23 부근의 SerDes 감지선을 포함해 23개 넷을 정리했다. ZIP의 `Drawings/P2E-spacing.svg`는 실제 거버와 드릴에서 읽은 18곳의 확대도다. 실장과 회로 시험 CSV에는 E.1 표기를 쓴다. `Drawings/P2E-planes.svg`와 `Checks/Reference.json`에 D.2와 비교한 77개 구간의 거버 판독 결과가 있다. [변경 내용과 실물 확인 항목](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/emi-noise-layout.md)
 
 **8층 설계 검토판이며 제작과 X61 장착은 보류한다.** 호스트에서 1.5 V가 살아 있어야 기동하는 카드다. J1.48이 상시 무전원이거나, 정상 동작 중에 먼저 꺼지거나, 복귀 시 너무 늦게 켜지면 이 설계를 쓰지 않는다. 시험 대상 X61의 FRU와 실제 파형은 확보 전이다. USB-C는 카드를 모든 슬롯에서 분리한 뒤에만 사용한다.
 
@@ -75,7 +77,7 @@ TH1은 PCB에 있는 NTC다. 위 온도는 FPGA 접합 온도나 부품의 정�
 
 1. 실제 FRU에서 M1.2로 슬롯 3.3 V와 **48번의 1.5 V(TP14)**, 6번(TP3), 28번(TP15)을 각각 고임피던스로 확인한다. M1.2 TP2는 CLKREQ#, TP4는 PERST#다. M1.2는 무부하용이며 클럭을 요청하지 않는다. 가속카드와 동시에 꽂지 않는다.
 2. 전원 차단 상태에서 [B1.14-ME](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-14-me.md)에 삽입한다. 지그 R32 제거와 R30 19.1 kΩ 실장을 확인한다. 열거 시험은 TP11 하한 1.480 V 이상에서 한다. 호스트 FFC와 USB-C를 분리한다. D.2의 3.3 V 단독 기동 절차는 E.1에서 꺼짐 시험이다. JP1.3에서 R8·TP11·JM1.48로 이어지는 1.5 V를 확인하고 독립적으로 제어한다. 3.3 V만 공급한 상태, 1.5 V 상승, 하강, 순서 반전, 빠른 재인가를 기록한다. R7 측정 전류의 오차 포함 상한이 500 mA에 도달하면 지그 시험을 중지한다. 실제 X61 슬롯 한도는 별도로 확인한다.
-3. J1.48, TP33, D6.3, U2.1, VIN_PROTECTED, TP1 PROGRAM_N, TP3 DONE과 호스트·카드 PERST#를 같은 시간 기준으로 기록한다. 초소형 패드에는 무전원에서 가는 측정선을 준비한다. U48 기동·ENABLE·CT 개방 지연 예산은 220 µs다. D6.3이 U33 상승보다 먼저 유효하면 X7R 19.4 MHz·163,840 B에서 99.4035 ms로 100 ms까지 약 0.597 ms가 남는다. D6.3이 3.3 V 유효 후 3.5 ms에 준비되면 약 100.241 ms다. 실제 1.5 V 지연, 신호 상승과 구성 시간을 포함한 상한이 아니다. 호스트가 100 ms를 보장한다고 가정하지 않는다. 실제 두 리셋 해제 전에 DONE 완료와 REFCLK 선행 시간을 확인한다.
+3. J1.48, TP33, D6.3, U2.1, VIN_PROTECTED, TP1 PROGRAM_N, TP3 DONE과 호스트·카드 PERST#를 같은 시간 기준으로 기록한다. 초소형 패드에는 무전원에서 가는 측정선을 준비한다. U48 기동·ENABLE·CT 개방 지연 예산은 220 µs다. D6.3이 U33 상승보다 먼저 유효하면 X7R 19.4 MHz·163,840 B에서 99.4140 ms로 100 ms까지 약 0.586 ms가 남는다. D6.3이 3.3 V 유효 후 3.5 ms에 준비되면 약 100.251 ms다. 실제 1.5 V 지연, 신호 상승과 구성 시간을 포함한 상한이 아니다. 호스트가 100 ms를 보장한다고 가정하지 않는다. 실제 두 리셋 해제 전에 DONE 완료와 REFCLK 선행 시간을 확인한다.
 4. USB 단독 기동에서는 소켓에서 분리한 상태로 USB_MAIN_3V3, CARD_RUN, 48번 역전압을 측정한다. 열 차단과 재기동 시 전원 시퀀스를 반복 검증한다. 장착은 기구와 전원 검증 후에만 검토한다.
 5. 절전 판정에는 ZIP의 `Checks/P2E-sleep.csv`를 채우고 같은 폴더에서 `python measure_p2e.py P2E-sleep.csv`를 실행한다. 정상 진입·복귀 과도 구간을 따로 보관하고 안정 구간의 연속 전류를 같은 폴더에 `t_ns,slot_mA`로 기록한다. 0 ns부터 100000 ns를 정수로 나누는 5000 ns 이하 고정 간격을 사용한다. 1초 이상 기록하고 실제 슬롯 차단 기준과 계측 불확도를 입력한다. 전압은 동일 구간의 최솟값·최댓값이다. 상태 필드는 yes/no/unknown으로 기록한다. 1.5 V 감지 입력 및 VIN_PROTECTED 잔류 100 mV 이하는 프로젝트 시험 목표다. 호스트 조건 충족 시 최대 이동평균에 오차를 더해 5 mA와 비교한다. 결과 코드 0은 기록 범위 내 조건 충족, 1은 검토 필요, 2는 중지 또는 입력 오류다.
 

@@ -33,19 +33,18 @@
 </header>
 <main>
 <section class="section" id="p2e-budget" aria-labelledby="cost-heading">
-<h2 id="cost-heading">E.1h 가속카드와 B1.14-ME 지그</h2>
+<h2 id="cost-heading">E.1h S1 가속카드와 B1.14-ME 지그</h2>
 <p class="sectionlead">새 KiCad 실장 접점과 BOM을 대조했습니다. 카드 기판비는 PCBWay의 이전 8층 가격, 지그 기판비는 JLCPCB의 이전 4층 가격입니다. 양면 실장에는 JLCPCB의 공개 요율을 적용했습니다. 제조사 확정 견적과 납기는 아직 없습니다.</p>
+<p><strong>시제품 발주 보류</strong> · AUX 3 µF 저감쇠 조건에서 상한을 1.33 mV 넘고, D6.3 감지 지연 3.5 ms 예시에서 DONE은 100.251 ms입니다. <a href="../docs/manufacturing/a3-p2e-resistors.md">계산과 실측 조건</a></p>
 <div class="controls" style="flex-wrap:wrap;gap:12px">
 <label>카드 <select id="cost-card"><option value="0">제외</option><option value="5" selected>5장</option><option value="10">10장</option><option value="20">20장</option></select></label>
 <label>지그 <select id="cost-bench"><option value="0">제외</option><option value="5" selected>5장</option><option value="10">10장</option><option value="20">20장</option></select></label>
-<label><input type="checkbox" id="cost-reel"> 정밀저항 3종 릴 구매</label>
 <label><input type="checkbox" id="cost-tray"> U1 90개 트레이 구매</label>
-<label><input type="checkbox" id="cost-r12"> R12 1,000개 영국 가격 적용</label>
 </div>
 <div aria-live="polite"><strong id="cost-total" style="display:block;font-size:clamp(20px,3vw,30px);margin:14px 0 5px;overflow-wrap:anywhere"></strong><p id="cost-explanation" class="sectionlead"></p></div>
 <div class="tablewrap"><table><thead><tr><th scope="col">설계와 수량</th><th scope="col">기판·반영 운임</th><th scope="col">양면 실장</th><th scope="col">부품</th><th scope="col">예상 소계</th></tr></thead><tbody id="cost-table"></tbody></table></div>
-<p class="fee-note">카드 부품의 기본값은 조립사 재고로 소량 공급이 가능하다는 가정입니다. 릴과 트레이를 선택하면 사용분 단가를 빼고 포장 전체 가격을 넣습니다. 지그 운임, 호스트, 계측 카드, 특수 공정 추가비와 세금은 별도입니다.</p>
-<p><a href="../docs/manufacturing/p2e-me-budget.md">기판·실장·부품별 산출 근거</a> · <a href="../docs/data/p2e-me-budget.json">품번별 단가</a> · <a href="../docs/manufacturing/a3-p2e-rfq.md">카드 제조 검토서</a> · <a href="index.html#p2e">E.1h 검토</a></p>
+<p class="fee-note">카드 부품의 기본값은 조립사 재고로 소량 공급이 가능하다는 가정입니다. 전원·감시 저항 28개는 DigiKey 컷테이프로 계산했습니다. U1 트레이 선택 시 FPGA 사용분을 트레이 전체 금액으로 교체합니다. 지그 운임, 호스트, 계측 카드, 특수 공정 추가비와 세금은 별도입니다.</p>
+<p><a href="../docs/manufacturing/p2e-me-budget.md">기판·실장·부품별 산출 근거</a> · <a href="../docs/manufacturing/a3-p2e-resistors.md">저항 선정과 전압 여유</a> · <a href="../docs/manufacturing/p2e-resistors.csv" download>저항 구매표 CSV</a> · <a href="../docs/data/p2e-me-budget.json">품번별 단가</a> · <a href="../docs/manufacturing/a3-p2e-rfq.md">카드 제조 검토서</a> · <a href="index.html#p2e">E.1h 검토</a></p>
 </section>
 <h2 style="margin-top:36px">이전 판본의 공정과 비용 기록</h2>
 <section class="section" id="current-a3-rfq">
@@ -110,29 +109,27 @@ const missing=label=>`<span class="unknown">${esc(label||'미확인')}</span>`;
 let quantity=5;
 function assemblyPlan(){
  const selected=[Number($('cost-card').value),Number($('cost-bench').value)];
- const flags=['reel','tray','r12'].map(id=>{
-   const el=$('cost-'+id);el.disabled=!selected[0];return !el.disabled&&el.checked;
- });
- const [reel,tray,r12]=flags;
+ const trayBox=$('cost-tray');
+ trayBox.disabled=!selected[0];
+ const tray=!trayBox.disabled&&trayBox.checked;
  const range=values=>values.map(usd).join(' – ');
  const combined=[0,0], rows=[];
  for(const [i,name] of ['E.1h','B1.14-ME'].entries()){
    const n=selected[i]; if(!n)continue;
    const board=payload.activeCosts[name], row=board.lots.find(l=>l.quantity===n);
-   const changes=[0,1].map(j=>i?0:(reel?row.full_three_reels[j]-row.subtotal[j]:0)+(tray?row.tray_delta:0)-(r12?row.r12_deduction[j]:0));
-   const extra=!i&&r12?' + £1,170':'';
-   const adjusted=values=>values.map((v,j)=>v+changes[j]);
+   const extra=i?'':'<span class="sub">전원·감시 저항 포함 '+usd(row.resistors_usd)+'</span>';
+   const adjusted=values=>values.map(v=>v+(!i&&tray?row.tray_delta:0));
    const total=adjusted(row.subtotal);
    total.forEach((v,j)=>combined[j]+=v);
-   rows.push('<tr><th scope="row" style="background:white;color:var(--ink)">'+name+' · '+n+'장<span class="sub">장당 실장 '+board.fitted+'개</span></th><td>'+usd(row.pcb)+'<span class="sub">'+(row.freight?'운임 '+usd(row.freight):'운임 별도')+'</span></td><td>'+range(row.assembly)+'</td><td>'+range(adjusted(row.parts))+extra+'</td><td><strong>'+range(total)+extra+'</strong></td></tr>');
+   rows.push('<tr><th scope="row" style="background:white;color:var(--ink)">'+name+' · '+n+'장<span class="sub">장당 실장 '+board.fitted+'개</span></th><td>'+usd(row.pcb)+'<span class="sub">'+(row.freight?'운임 '+usd(row.freight):'운임 별도')+'</span></td><td>'+range(row.assembly)+'</td><td>'+range(adjusted(row.parts))+extra+'</td><td><strong>'+range(total)+'</strong></td></tr>');
  }
  $('cost-table').innerHTML=rows.join('');
  const labels=document.querySelectorAll('#p2e-budget thead th');
  for(const td of $('cost-table').querySelectorAll('td'))td.dataset.label=labels[td.cellIndex].textContent;
- $('cost-total').textContent=rows.length?range(combined)+(r12?' + £1,170':''):'제작 수량을 선택하세요';
- $('cost-explanation').textContent=rows.length?['카드 '+selected[0]+'장','지그 '+selected[1]+'장',reel?'R9·R104·R105·R110·R111 릴 3개':'',tray?'FPGA 트레이 1개':'',r12?'R12 릴 1개':''].filter(Boolean).join(' · '):'';
+ $('cost-total').textContent=rows.length?range(combined):'제작 수량을 선택하세요';
+ $('cost-explanation').textContent=rows.length?['카드 '+selected[0]+'장','지그 '+selected[1]+'장',tray?'FPGA 트레이 1개':''].filter(Boolean).join(' · '):'';
 }
-for(const k of ['card','bench','reel','tray','r12'])$('cost-'+k).addEventListener('change',assemblyPlan);
+for(const k of ['card','bench','tray'])$('cost-'+k).addEventListener('change',assemblyPlan);
 assemblyPlan();
 const quoteFor=b=>data.quotes.find(q=>q.board===b.id&&q.vendor===b.preferredVendor);
 const rowFor=q=>q.quantities.find(x=>x.quantity===quantity);

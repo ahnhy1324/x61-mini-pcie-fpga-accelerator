@@ -5,7 +5,7 @@
  "boards": {
   "E.1h": {
    "fitted": 300,
-   "mpns": 111,
+   "mpns": 113,
    "assembly": {
     "sides": 2,
     "smt_joints": 1260,
@@ -41,26 +41,26 @@
      "J3"
     ],
     "feeders": [
-     111,
-     125
+     113,
+     127
     ]
    },
    "lots": [
     {
      "quantity": 5,
      "parts": [
-      615.32,
-      680.16
+      560.87,
+      612.42
      ],
      "assembly": [
-      324.58,
-      346.0
+      327.64,
+      349.06
      ],
      "pcb": 946.58,
      "freight": 22.0,
      "subtotal": [
-      1908.48,
-      1994.74
+      1857.09,
+      1930.06
      ],
      "prices": {
       "93LC56BT-E/MNY": {
@@ -344,34 +344,19 @@
         2.76
        ]
       },
-      "ERA-2ARB2052X": {
+      "ERA-2AEB2052X": {
        "refs": [
         "R6"
        ],
        "needed": 5,
        "basis": "mpn_snapshot",
-       "source": "https://www.findchips.com/detail/ERA-2ARB2052X/Panasonic-Electronic-Components",
-       "snapshot_note": "historical_dec",
+       "source": "https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERA-2AEB2052X/2026169",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 5,
-       "unit": 0.53,
+       "unit": 0.12,
        "usd": [
-        2.65,
-        2.65
-       ]
-      },
-      "ERA-2VRW8661X": {
-       "refs": [
-        "R9"
-       ],
-       "needed": 5,
-       "basis": "reel_share",
-       "source": "https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070",
-       "snapshot_note": "pro_rata_only",
-       "units": 5,
-       "unit": 0.28,
-       "usd": [
-        1.4,
-        1.4
+        0.6,
+        0.6
        ]
       },
       "ERJ-2RKF4643X": {
@@ -845,18 +830,19 @@
         0.5
        ]
       },
-      "RC0201FR-07332KL": {
+      "RC0201FR-07120RL": {
        "refs": [
-        "R181",
-        "R182"
+        "R139"
        ],
-       "needed": 10,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
-       "units": 10,
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07120RL/1948876",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.1,
        "usd": [
-        0.21,
-        1.0
+        0.5,
+        0.5
        ]
       },
       "RC0201FR-0733RL": {
@@ -874,17 +860,35 @@
         0.5
        ]
       },
-      "RC0201FR-07348KL": {
+      "RC0201FR-07390KL": {
        "refs": [
         "R180"
        ],
        "needed": 5,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07390KL/5281501",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 5,
+       "unit": 0.1,
        "usd": [
         0.5,
         0.5
+       ]
+      },
+      "RC0201FR-07430KL": {
+       "refs": [
+        "R181",
+        "R182"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07430KL/5281532",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.036,
+       "usd": [
+        0.36,
+        0.36
        ]
       },
       "RC0201FR-07523KL": {
@@ -894,27 +898,12 @@
        "needed": 5,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07523KL/5280576",
-       "snapshot_note": "historical_dec",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 5,
        "unit": 0.1,
        "usd": [
         0.5,
         0.5
-       ]
-      },
-      "RC0201FR-0764R9L": {
-       "refs": [
-        "R139"
-       ],
-       "needed": 5,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0764R9L/5280623",
-       "snapshot_note": "historical_dec",
-       "units": 5,
-       "unit": 0.11,
-       "usd": [
-        0.55,
-        0.55
        ]
       },
       "RC0402FR-070RL": {
@@ -1198,60 +1187,13 @@
        ],
        "needed": 5,
        "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD07118RL/1069006",
-       "snapshot_note": "historical_dec_stock_listing",
+       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005P-1180-B-T5/1254482",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 5,
-       "unit": 0.17,
+       "unit": 0.16,
        "usd": [
-        0.85,
-        0.85
-       ]
-      },
-      "RG1005V-2151-P-T1": {
-       "refs": [
-        "R105",
-        "R111"
-       ],
-       "needed": 10,
-       "basis": "reel_share",
-       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005V-2151-P-T1/1250771",
-       "snapshot_note": "pro_rata_only",
-       "units": 10,
-       "unit": 1.2856,
-       "usd": [
-        12.86,
-        12.86
-       ]
-      },
-      "RG1005V-242-P-T1": {
-       "refs": [
-        "R104",
-        "R110"
-       ],
-       "needed": 10,
-       "basis": "reel_share",
-       "source": "https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654",
-       "snapshot_note": "pro_rata_only",
-       "units": 10,
-       "unit": 1.04782,
-       "usd": [
-        10.48,
-        10.48
-       ]
-      },
-      "RN73R1ETTP3362B25": {
-       "refs": [
-        "R100"
-       ],
-       "needed": 5,
-       "basis": "mpn_snapshot",
-       "source": "https://www.datasheetarchive.com/?q=TP336",
-       "snapshot_note": "historical_dec",
-       "units": 5,
-       "unit": 0.13,
-       "usd": [
-        0.65,
-        0.65
+        0.8,
+        0.8
        ]
       },
       "RN73R1ETTP5832B25": {
@@ -1261,63 +1203,31 @@
        "needed": 5,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP5832B25/10005839",
-       "snapshot_note": "historical_dec_in_stock",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 5,
-       "unit": 0.13,
+       "unit": 0.1,
        "usd": [
-        0.65,
-        0.65
-       ]
-      },
-      "RNCF0402TKW3K09": {
-       "refs": [
-        "R12"
-       ],
-       "needed": 5,
-       "basis": "estimate",
-       "source": null,
-       "units": 5,
-       "usd": [
-        7.5,
-        20.0
+        0.5,
+        0.5
        ]
       },
       "RNCF0402TKY10K0": {
        "refs": [
         "R10",
-        "R101",
         "R106",
         "R11",
         "R112",
-        "R115",
         "R7"
        ],
-       "needed": 35,
+       "needed": 25,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
-       "snapshot_note": "historical_sep",
-       "units": 35,
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 25,
        "unit": 1.547,
        "usd": [
-        54.15,
-        54.15
-       ]
-      },
-      "RNCF0402TKY1K00": {
-       "refs": [
-        "R103",
-        "R108",
-        "R109"
-       ],
-       "needed": 15,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY1K00/5432231",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 15,
-       "unit": 1.459,
-       "usd": [
-        21.89,
-        21.89
+        38.68,
+        38.68
        ]
       },
       "RNCF0402TKY2K00": {
@@ -1328,7 +1238,7 @@
        "needed": 10,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY2K00/7721876",
-       "snapshot_note": "catalog_snapshot",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
        "unit": 1.459,
        "usd": [
@@ -1373,21 +1283,6 @@
        "usd": [
         0.25,
         1.0
-       ]
-      },
-      "RT0402BRD071K13L": {
-       "refs": [
-        "R102"
-       ],
-       "needed": 5,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K13L/1069090",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 5,
-       "unit": 0.1,
-       "usd": [
-        0.5,
-        0.5
        ]
       },
       "RT0402BRD0720KL": {
@@ -1594,6 +1489,145 @@
        "usd": [
         3.9,
         3.9
+       ]
+      },
+      "TNPW040210K0BEED": {
+       "refs": [
+        "R115"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1857039",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
+       ]
+      },
+      "TNPW040214K0BEED": {
+       "refs": [
+        "R101"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040214K0BEED/1606439",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
+       ]
+      },
+      "TNPW04021K00BEED": {
+       "refs": [
+        "R103",
+        "R108",
+        "R109"
+       ],
+       "needed": 15,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K00BEED/1606310",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 15,
+       "unit": 0.219,
+       "usd": [
+        3.29,
+        3.29
+       ]
+      },
+      "TNPW04021K13BEED": {
+       "refs": [
+        "R102"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K13BEED/4876052",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
+       ]
+      },
+      "TNPW04022K15BEED": {
+       "refs": [
+        "R105",
+        "R111"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K15BEED/1606345",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW04022K40BYEP": {
+       "refs": [
+        "R104",
+        "R110"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K40BYEP/18891210",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.517,
+       "usd": [
+        5.17,
+        5.17
+       ]
+      },
+      "TNPW04023K09BEED": {
+       "refs": [
+        "R12"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04023K09BEED/1606364",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
+       ]
+      },
+      "TNPW040247K0BEED": {
+       "refs": [
+        "R100"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040247K0BEED/4876094",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
+       ]
+      },
+      "TNPW04028K66BEED": {
+       "refs": [
+        "R9"
+       ],
+       "needed": 5,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04028K66BEED/1606417",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 5,
+       "unit": 0.26,
+       "usd": [
+        1.3,
+        1.3
        ]
       },
       "TPD1E10B06DYAR": {
@@ -1840,31 +1874,24 @@
        ]
       }
      },
-     "full_three_reels": [
-      9588.36,
-      9674.62
-     ],
-     "tray_delta": 3893.31,
-     "r12_deduction": [
-      7.5,
-      20.0
-     ]
+     "resistors_usd": 75.48,
+     "tray_delta": 3893.31
     },
     {
      "quantity": 10,
      "parts": [
-      1086.43,
-      1231.27
+      980.16,
+      1097.63
      ],
      "assembly": [
-      354.54,
-      375.96
+      357.6,
+      379.02
      ],
      "pcb": 954.25,
      "freight": 22.0,
      "subtotal": [
-      2417.22,
-      2583.48
+      2314.01,
+      2452.9
      ],
      "prices": {
       "93LC56BT-E/MNY": {
@@ -2148,34 +2175,19 @@
         5.52
        ]
       },
-      "ERA-2ARB2052X": {
+      "ERA-2AEB2052X": {
        "refs": [
         "R6"
        ],
        "needed": 10,
        "basis": "mpn_snapshot",
-       "source": "https://www.findchips.com/detail/ERA-2ARB2052X/Panasonic-Electronic-Components",
-       "snapshot_note": "historical_dec",
+       "source": "https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERA-2AEB2052X/2026169",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
-       "unit": 0.44,
+       "unit": 0.099,
        "usd": [
-        4.4,
-        4.4
-       ]
-      },
-      "ERA-2VRW8661X": {
-       "refs": [
-        "R9"
-       ],
-       "needed": 10,
-       "basis": "reel_share",
-       "source": "https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070",
-       "snapshot_note": "pro_rata_only",
-       "units": 10,
-       "unit": 0.28,
-       "usd": [
-        2.8,
-        2.8
+        0.99,
+        0.99
        ]
       },
       "ERJ-2RKF4643X": {
@@ -2649,18 +2661,19 @@
         1.0
        ]
       },
-      "RC0201FR-07332KL": {
+      "RC0201FR-07120RL": {
        "refs": [
-        "R181",
-        "R182"
+        "R139"
        ],
-       "needed": 20,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
-       "units": 20,
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07120RL/1948876",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.034,
        "usd": [
-        0.42,
-        2.0
+        0.34,
+        0.34
        ]
       },
       "RC0201FR-0733RL": {
@@ -2678,17 +2691,35 @@
         0.34
        ]
       },
-      "RC0201FR-07348KL": {
+      "RC0201FR-07390KL": {
        "refs": [
         "R180"
        ],
        "needed": 10,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07390KL/5281501",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
+       "unit": 0.034,
        "usd": [
-        0.21,
-        1.0
+        0.34,
+        0.34
+       ]
+      },
+      "RC0201FR-07430KL": {
+       "refs": [
+        "R181",
+        "R182"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07430KL/5281532",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.036,
+       "usd": [
+        0.72,
+        0.72
        ]
       },
       "RC0201FR-07523KL": {
@@ -2698,27 +2729,12 @@
        "needed": 10,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07523KL/5280576",
-       "snapshot_note": "historical_dec",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
-       "unit": 0.018,
+       "unit": 0.034,
        "usd": [
-        0.18,
-        0.18
-       ]
-      },
-      "RC0201FR-0764R9L": {
-       "refs": [
-        "R139"
-       ],
-       "needed": 10,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0764R9L/5280623",
-       "snapshot_note": "historical_dec",
-       "units": 10,
-       "unit": 0.039,
-       "usd": [
-        0.39,
-        0.39
+        0.34,
+        0.34
        ]
       },
       "RC0402FR-070RL": {
@@ -3002,60 +3018,13 @@
        ],
        "needed": 10,
        "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD07118RL/1069006",
-       "snapshot_note": "historical_dec_stock_listing",
+       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005P-1180-B-T5/1254482",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
-       "unit": 0.17,
+       "unit": 0.16,
        "usd": [
-        1.7,
-        1.7
-       ]
-      },
-      "RG1005V-2151-P-T1": {
-       "refs": [
-        "R105",
-        "R111"
-       ],
-       "needed": 20,
-       "basis": "reel_share",
-       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005V-2151-P-T1/1250771",
-       "snapshot_note": "pro_rata_only",
-       "units": 20,
-       "unit": 1.2856,
-       "usd": [
-        25.71,
-        25.71
-       ]
-      },
-      "RG1005V-242-P-T1": {
-       "refs": [
-        "R104",
-        "R110"
-       ],
-       "needed": 20,
-       "basis": "reel_share",
-       "source": "https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654",
-       "snapshot_note": "pro_rata_only",
-       "units": 20,
-       "unit": 1.04782,
-       "usd": [
-        20.96,
-        20.96
-       ]
-      },
-      "RN73R1ETTP3362B25": {
-       "refs": [
-        "R100"
-       ],
-       "needed": 10,
-       "basis": "mpn_snapshot",
-       "source": "https://www.datasheetarchive.com/?q=TP336",
-       "snapshot_note": "historical_dec",
-       "units": 10,
-       "unit": 0.11,
-       "usd": [
-        1.1,
-        1.1
+        1.6,
+        1.6
        ]
       },
       "RN73R1ETTP5832B25": {
@@ -3065,63 +3034,31 @@
        "needed": 10,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP5832B25/10005839",
-       "snapshot_note": "historical_dec_in_stock",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 10,
-       "unit": 0.108,
+       "unit": 0.069,
        "usd": [
-        1.08,
-        1.08
-       ]
-      },
-      "RNCF0402TKW3K09": {
-       "refs": [
-        "R12"
-       ],
-       "needed": 10,
-       "basis": "estimate",
-       "source": null,
-       "units": 10,
-       "usd": [
-        15.0,
-        40.0
+        0.69,
+        0.69
        ]
       },
       "RNCF0402TKY10K0": {
        "refs": [
         "R10",
-        "R101",
         "R106",
         "R11",
         "R112",
-        "R115",
         "R7"
        ],
-       "needed": 70,
+       "needed": 50,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
-       "snapshot_note": "historical_sep",
-       "units": 70,
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 50,
        "unit": 1.3582,
        "usd": [
-        95.07,
-        95.07
-       ]
-      },
-      "RNCF0402TKY1K00": {
-       "refs": [
-        "R103",
-        "R108",
-        "R109"
-       ],
-       "needed": 30,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY1K00/5432231",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 30,
-       "unit": 1.459,
-       "usd": [
-        43.77,
-        43.77
+        67.91,
+        67.91
        ]
       },
       "RNCF0402TKY2K00": {
@@ -3132,7 +3069,7 @@
        "needed": 20,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY2K00/7721876",
-       "snapshot_note": "catalog_snapshot",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
        "unit": 1.459,
        "usd": [
@@ -3177,21 +3114,6 @@
        "usd": [
         0.5,
         2.0
-       ]
-      },
-      "RT0402BRD071K13L": {
-       "refs": [
-        "R102"
-       ],
-       "needed": 10,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K13L/1069090",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 10,
-       "unit": 0.084,
-       "usd": [
-        0.84,
-        0.84
        ]
       },
       "RT0402BRD0720KL": {
@@ -3398,6 +3320,145 @@
        "usd": [
         5.54,
         5.54
+       ]
+      },
+      "TNPW040210K0BEED": {
+       "refs": [
+        "R115"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1857039",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW040214K0BEED": {
+       "refs": [
+        "R101"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040214K0BEED/1606439",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW04021K00BEED": {
+       "refs": [
+        "R103",
+        "R108",
+        "R109"
+       ],
+       "needed": 30,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K00BEED/1606310",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 30,
+       "unit": 0.219,
+       "usd": [
+        6.57,
+        6.57
+       ]
+      },
+      "TNPW04021K13BEED": {
+       "refs": [
+        "R102"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K13BEED/4876052",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW04022K15BEED": {
+       "refs": [
+        "R105",
+        "R111"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K15BEED/1606345",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW04022K40BYEP": {
+       "refs": [
+        "R104",
+        "R110"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K40BYEP/18891210",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.517,
+       "usd": [
+        10.34,
+        10.34
+       ]
+      },
+      "TNPW04023K09BEED": {
+       "refs": [
+        "R12"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04023K09BEED/1606364",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW040247K0BEED": {
+       "refs": [
+        "R100"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040247K0BEED/4876094",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
+       ]
+      },
+      "TNPW04028K66BEED": {
+       "refs": [
+        "R9"
+       ],
+       "needed": 10,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04028K66BEED/1606417",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 10,
+       "unit": 0.219,
+       "usd": [
+        2.19,
+        2.19
        ]
       },
       "TPD1E10B06DYAR": {
@@ -3644,31 +3705,24 @@
        ]
       }
      },
-     "full_three_reels": [
-      10072.37,
-      10238.63
-     ],
-     "tray_delta": 3718.71,
-     "r12_deduction": [
-      15.0,
-      40.0
-     ]
+     "resistors_usd": 136.54,
+     "tray_delta": 3718.71
     },
     {
      "quantity": 20,
      "parts": [
-      2137.76,
-      2430.48
+      1941.12,
+      2178.87
      ],
      "assembly": [
-      451.25,
-      472.67
+      454.31,
+      475.73
      ],
      "pcb": 969.58,
      "freight": 22.0,
      "subtotal": [
-      3580.59,
-      3894.73
+      3387.01,
+      3646.18
      ],
      "prices": {
       "93LC56BT-E/MNY": {
@@ -3952,34 +4006,19 @@
         11.04
        ]
       },
-      "ERA-2ARB2052X": {
+      "ERA-2AEB2052X": {
        "refs": [
         "R6"
        ],
        "needed": 20,
        "basis": "mpn_snapshot",
-       "source": "https://www.findchips.com/detail/ERA-2ARB2052X/Panasonic-Electronic-Components",
-       "snapshot_note": "historical_dec",
+       "source": "https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERA-2AEB2052X/2026169",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
-       "unit": 0.44,
+       "unit": 0.099,
        "usd": [
-        8.8,
-        8.8
-       ]
-      },
-      "ERA-2VRW8661X": {
-       "refs": [
-        "R9"
-       ],
-       "needed": 20,
-       "basis": "reel_share",
-       "source": "https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070",
-       "snapshot_note": "pro_rata_only",
-       "units": 20,
-       "unit": 0.28,
-       "usd": [
-        5.6,
-        5.6
+        1.98,
+        1.98
        ]
       },
       "ERJ-2RKF4643X": {
@@ -4453,18 +4492,19 @@
         2.0
        ]
       },
-      "RC0201FR-07332KL": {
+      "RC0201FR-07120RL": {
        "refs": [
-        "R181",
-        "R182"
+        "R139"
        ],
-       "needed": 40,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
-       "units": 40,
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07120RL/1948876",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.034,
        "usd": [
-        0.61,
-        4.0
+        0.68,
+        0.68
        ]
       },
       "RC0201FR-0733RL": {
@@ -4482,17 +4522,35 @@
         0.68
        ]
       },
-      "RC0201FR-07348KL": {
+      "RC0201FR-07390KL": {
        "refs": [
         "R180"
        ],
        "needed": 20,
-       "basis": "estimate",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07390KL/5281501",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
+       "unit": 0.034,
        "usd": [
-        0.42,
-        2.0
+        0.68,
+        0.68
+       ]
+      },
+      "RC0201FR-07430KL": {
+       "refs": [
+        "R181",
+        "R182"
+       ],
+       "needed": 40,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07430KL/5281532",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 40,
+       "unit": 0.0268,
+       "usd": [
+        1.07,
+        1.07
        ]
       },
       "RC0201FR-07523KL": {
@@ -4502,27 +4560,12 @@
        "needed": 20,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-07523KL/5280576",
-       "snapshot_note": "historical_dec",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
-       "unit": 0.018,
+       "unit": 0.034,
        "usd": [
-        0.36,
-        0.36
-       ]
-      },
-      "RC0201FR-0764R9L": {
-       "refs": [
-        "R139"
-       ],
-       "needed": 20,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0764R9L/5280623",
-       "snapshot_note": "historical_dec",
-       "units": 20,
-       "unit": 0.039,
-       "usd": [
-        0.78,
-        0.78
+        0.68,
+        0.68
        ]
       },
       "RC0402FR-070RL": {
@@ -4806,60 +4849,13 @@
        ],
        "needed": 20,
        "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD07118RL/1069006",
-       "snapshot_note": "historical_dec_stock_listing",
+       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005P-1180-B-T5/1254482",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
-       "unit": 0.17,
+       "unit": 0.16,
        "usd": [
-        3.4,
-        3.4
-       ]
-      },
-      "RG1005V-2151-P-T1": {
-       "refs": [
-        "R105",
-        "R111"
-       ],
-       "needed": 40,
-       "basis": "reel_share",
-       "source": "https://www.digikey.com/en/products/detail/susumu/RG1005V-2151-P-T1/1250771",
-       "snapshot_note": "pro_rata_only",
-       "units": 40,
-       "unit": 1.2856,
-       "usd": [
-        51.42,
-        51.42
-       ]
-      },
-      "RG1005V-242-P-T1": {
-       "refs": [
-        "R104",
-        "R110"
-       ],
-       "needed": 40,
-       "basis": "reel_share",
-       "source": "https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654",
-       "snapshot_note": "pro_rata_only",
-       "units": 40,
-       "unit": 1.04782,
-       "usd": [
-        41.91,
-        41.91
-       ]
-      },
-      "RN73R1ETTP3362B25": {
-       "refs": [
-        "R100"
-       ],
-       "needed": 20,
-       "basis": "mpn_snapshot",
-       "source": "https://www.datasheetarchive.com/?q=TP336",
-       "snapshot_note": "historical_dec",
-       "units": 20,
-       "unit": 0.11,
-       "usd": [
-        2.2,
-        2.2
+        3.2,
+        3.2
        ]
       },
       "RN73R1ETTP5832B25": {
@@ -4869,63 +4865,31 @@
        "needed": 20,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP5832B25/10005839",
-       "snapshot_note": "historical_dec_in_stock",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 20,
-       "unit": 0.108,
+       "unit": 0.069,
        "usd": [
-        2.16,
-        2.16
-       ]
-      },
-      "RNCF0402TKW3K09": {
-       "refs": [
-        "R12"
-       ],
-       "needed": 20,
-       "basis": "estimate",
-       "source": null,
-       "units": 20,
-       "usd": [
-        30.0,
-        80.0
+        1.38,
+        1.38
        ]
       },
       "RNCF0402TKY10K0": {
        "refs": [
         "R10",
-        "R101",
         "R106",
         "R11",
         "R112",
-        "R115",
         "R7"
        ],
-       "needed": 140,
+       "needed": 100,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
-       "snapshot_note": "historical_sep",
-       "units": 140,
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 100,
        "unit": 1.2879,
        "usd": [
-        180.31,
-        180.31
-       ]
-      },
-      "RNCF0402TKY1K00": {
-       "refs": [
-        "R103",
-        "R108",
-        "R109"
-       ],
-       "needed": 60,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY1K00/5432231",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 60,
-       "unit": 1.2814,
-       "usd": [
-        76.88,
-        76.88
+        128.79,
+        128.79
        ]
       },
       "RNCF0402TKY2K00": {
@@ -4936,12 +4900,12 @@
        "needed": 40,
        "basis": "mpn_snapshot",
        "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY2K00/7721876",
-       "snapshot_note": "catalog_snapshot",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
        "units": 40,
-       "unit": 1.354,
+       "unit": 1.459,
        "usd": [
-        54.16,
-        54.16
+        58.36,
+        58.36
        ]
       },
       "RT0402BRD0710KL": {
@@ -4981,21 +4945,6 @@
        "usd": [
         1.0,
         4.0
-       ]
-      },
-      "RT0402BRD071K13L": {
-       "refs": [
-        "R102"
-       ],
-       "needed": 20,
-       "basis": "mpn_snapshot",
-       "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K13L/1069090",
-       "snapshot_note": "historical_dec_stock_listing",
-       "units": 20,
-       "unit": 0.084,
-       "usd": [
-        1.68,
-        1.68
        ]
       },
       "RT0402BRD0720KL": {
@@ -5202,6 +5151,145 @@
        "usd": [
         11.08,
         11.08
+       ]
+      },
+      "TNPW040210K0BEED": {
+       "refs": [
+        "R115"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1857039",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW040214K0BEED": {
+       "refs": [
+        "R101"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040214K0BEED/1606439",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW04021K00BEED": {
+       "refs": [
+        "R103",
+        "R108",
+        "R109"
+       ],
+       "needed": 60,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K00BEED/1606310",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 60,
+       "unit": 0.1918,
+       "usd": [
+        11.51,
+        11.51
+       ]
+      },
+      "TNPW04021K13BEED": {
+       "refs": [
+        "R102"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04021K13BEED/4876052",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW04022K15BEED": {
+       "refs": [
+        "R105",
+        "R111"
+       ],
+       "needed": 40,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K15BEED/1606345",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 40,
+       "unit": 0.219,
+       "usd": [
+        8.76,
+        8.76
+       ]
+      },
+      "TNPW04022K40BYEP": {
+       "refs": [
+        "R104",
+        "R110"
+       ],
+       "needed": 40,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K40BYEP/18891210",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 40,
+       "unit": 0.517,
+       "usd": [
+        20.68,
+        20.68
+       ]
+      },
+      "TNPW04023K09BEED": {
+       "refs": [
+        "R12"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04023K09BEED/1606364",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW040247K0BEED": {
+       "refs": [
+        "R100"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040247K0BEED/4876094",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
+       ]
+      },
+      "TNPW04028K66BEED": {
+       "refs": [
+        "R9"
+       ],
+       "needed": 20,
+       "basis": "mpn_snapshot",
+       "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04028K66BEED/1606417",
+       "snapshot_note": "DigiKey_CT_2026-12-28",
+       "units": 20,
+       "unit": 0.219,
+       "usd": [
+        4.38,
+        4.38
        ]
       },
       "TPD1E10B06DYAR": {
@@ -5448,15 +5536,8 @@
        ]
       }
      },
-     "full_three_reels": [
-      11186.28,
-      11500.42
-     ],
-     "tray_delta": 3369.51,
-     "r12_deduction": [
-      30.0,
-      80.0
-     ]
+     "resistors_usd": 264.05,
+     "tray_delta": 3369.51
     }
    ],
    "quote_id": "pcbway-card-eight",
@@ -8909,45 +8990,10 @@
    "pcb_vendor": "JLCPCB"
   }
  },
- "reels": [
-  {
-   "mpn": "RG1005V-242-P-T1",
-   "identity": "RG1005V-242-P-T1",
-   "minimum": 1000,
-   "unit_usd": "1.04782",
-   "status": "regional_reel_minimum_and_indexed_usd_price",
-   "source": "https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654",
-   "price_source": "https://www.digikey.kr/ko/cross-reference?search=ERA-2AED242X",
-   "basket_usd": 1047.82
-  },
-  {
-   "mpn": "RG1005V-2151-P-T1",
-   "identity": "RG1005V-2151-P-T1",
-   "minimum": 3000,
-   "unit_usd": "1.28560",
-   "status": "available_to_order_22_weeks",
-   "source": "https://www.digikey.com/en/products/detail/susumu/RG1005V-2151-P-T1/1250771",
-   "basket_usd": 3856.8
-  },
-  {
-   "mpn": "ERA-2VRW8661X",
-   "identity": "ERA2VRW8661X",
-   "minimum": 10000,
-   "unit_usd": "0.280",
-   "status": "catalog_without_stock_13_weeks",
-   "source": "https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070",
-   "basket_usd": 2800.0
-  }
- ],
  "u1_tray_example": {
   "quantity": 90,
   "usd": 4067.91,
   "source": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097"
- },
- "r12_reel_example": {
-  "quantity": 1000,
-  "gbp": 1170,
-  "source": "https://www.mouser.co.uk/en/ProductDetail/SEI-Stackpole/RNCF0402TKW3K09?qs=IPgv5n7u5QY16dlaMm7EHQ%3D%3D"
  },
  "fee_url": "https://jlcpcb.com/help/article/pcb-assembly-price"
 }

@@ -383,7 +383,7 @@ class Thermal(unittest.TestCase):
             self.assertEqual(
                 Counter(p["CAD hole mm"] for p in rows("CAM/A3-via-in-pad.csv")), {"0.15": 75, "0.2": 111}
             )
-            self.assertEqual(len({p["MPN"] for p in rows("Assembly/P2E-BOM.csv")}), 111)
+            self.assertEqual(len({p["MPN"] for p in rows("Assembly/P2E-BOM.csv")}), 113)
             cpl = rows("Assembly/P2E-CPL.csv")
             self.assertEqual(Counter(p["Side"] for p in cpl), {"top": 88, "bottom": 212})
             dnp = {p["Ref"] for p in rows("Assembly/Excluded.csv") if p["DNP"] == "True"}
@@ -415,7 +415,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(d["layout_revision"], "E.1h")
         loss, case = d["all_cases"]["sense_drop_mV"]["max"]
         self.assertEqual(case, "low_extra/U5+U46")
-        self.assertAlmostEqual(loss, 1.378460, places=6)
+        self.assertAlmostEqual(loss, 1.378675, places=6)
         trace_uV = d["meshes"]["fine"]["sense_trace_uV"]
         self.assertAlmostEqual(trace_uV, 1.656738, places=6)
         for name, r in d["results"].items():
@@ -438,10 +438,10 @@ class Thermal(unittest.TestCase):
                 else:
                     self.assertLess(r["R7_mA"], 500)
             self.assertAlmostEqual(
-                rows["U46"]["R7_mA"], {"coarse": 481.44523, "fine": 481.45869}[mesh], places=5
+                rows["U46"]["R7_mA"], {"coarse": 481.53323, "fine": 481.54670}[mesh], places=5
             )
             self.assertAlmostEqual(
-                rows["U5+U46"]["tail_at_500mA"], {"coarse": 0.187238, "fine": 0.187088}[mesh], places=6
+                rows["U5+U46"]["tail_at_500mA"], {"coarse": 0.186348, "fine": 0.186198}[mesh], places=6
             )
 
 

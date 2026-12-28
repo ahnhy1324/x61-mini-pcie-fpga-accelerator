@@ -107,7 +107,9 @@ def inputs(root, cli):
             oldnets.setdefault(net, set()).add((ref, str(i)))
     assert nets == oldnets and len(nets) == 438
     assert set(parts) == set(oldparts) | set(NEW)
-    assert {r for r in oldparts if oldparts[r] != parts[r]} == {"R31", "R1", "R2"}
+    from p2e_s1 import FIT, verify
+    verify(parts)
+    assert {r for r in oldparts if oldparts[r] != parts[r]} == {"R31", "R1", "R2"} | FIT.keys()
     for ref in ("R1", "R2"):
         assert parts[ref] == (oldparts[ref][0], "x61:" + NO_PASTE, oldparts[ref][2])
     assert [parts[r][2] for r in ("R31", "R185", "D6", "C175", "U48")] == [
@@ -121,7 +123,7 @@ def inputs(root, cli):
     assert (
         set(cpl) == set(before) | set(NEW)
         and len(cpl) == 300
-        and all(cpl[k] == (dict(v, Val="4.7k 1%") if k == "R31" else v) for k, v in before.items())
+        and all(cpl[k] == (dict(v, Val="4.7k 1%") if k == "R31" else dict(v,Val=FIT[k][0]) if k in FIT else v) for k, v in before.items())
     )
     step = json.loads(files["Checks/step.json"])
     assert step["parts"].keys() == cpl.keys()
@@ -323,6 +325,8 @@ def finish(root, files, planes):
     files["Drawings/P2E-stencil.svg"] = stencil_drawing(files)
     files["P2E-rfq.md"] = Path("docs/manufacturing/a3-p2e-rfq.md").read_bytes()
     Path("docs/data/a3-p2e-emi.json").write_text(json.dumps(board)+"\n",encoding="utf8",newline="\n")
+    from p2e_s1 import attach as attach_resistors
+    attach_resistors(files)
     files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
     files["review/3d/vendor/README.md"] += (
         b"\nP2E D6 uses a simplified SOT883 clearance envelope. See Nexperia BAV70M Fig. 7.\n"
