@@ -119,7 +119,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1b",
+        "layout_revision": "E.1c",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": sum(high_speed(b).values()),

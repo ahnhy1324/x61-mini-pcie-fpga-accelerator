@@ -151,6 +151,14 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         {**row, 'reference_relationship': stack['display_references'][row['signal_layer']]['relationship']}
         for row in emi['sensitive_reference_plane_windows']]
     payload = display_precision(payload)
+    if 'A3-NTC-RAMP-R4-P2E.zip!/' in emi['candidate']:
+        references = json.loads((ROOT/'docs/data/a3-p2e-planes.json').read_bytes())
+        with ZipFile(ROOT / emi['candidate'].split('!/',1)[0]) as packaged_card:
+            assert references == json.loads(packaged_card.read("Checks/Reference.json"))
+        gaps = {(r['net'],r['layer']+'.Cu') for r in references['windows'] if r['CAM_mm']>0.00001}
+        payload['emi']['edge_checks']=sorted(
+            [r for r in references['windows'] if r['projected_trace_gap_mm2']>0],
+            key=lambda r:(r['kind']!='adjacent_ground',-r['projected_trace_gap_mm2']))
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template_path = ROOT / 'scripts/environment_template.html'
     template = template_path.read_text(encoding='utf-8')
@@ -158,12 +166,8 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         hits = [x for x in emi['sensitive_reference_plane_windows']
                 if x['centerline_gap_outside_explicit_launches_mm']>0]
         assert len(emi['sensitive_reference_plane_windows'])==77
-        assert all(x['net'] in ('KELVIN_RX_1V1','KELVIN_TX_1V1','KELVIN_SERDES_1V1','KELVIN_AUX_2V5')
-                   and x['signal_layer']=='F.Cu' and x['reference_layer']=='In1.Cu' for x in hits)
-        assert not any(x['group'] in ('USB2','REFCLK','PCIe_data') for x in hits)
-        references = json.loads((ROOT/'docs/data/a3-p2e-planes.json').read_bytes())
-        gaps = {(r['net'],r['layer']+'.Cu') for r in references['windows'] if r['CAM_mm']>0.00001}
-        assert gaps=={(x['net'],x['signal_layer']) for x in hits}
+        assert not hits and not gaps and references["layout"]=="E.1c"
+        assert len(payload["emi"]["edge_checks"])==references["edge_windows"]==27
         nearest = emi['switch_to_sensitive_clearance'][0]
         assert (nearest['net1'],nearest['net2'],nearest['pin_gap_mm'],nearest['outside_body_clearance_mm']) == ('SW_U5','PG_AUX',.2,1.5)
         from measure_p2e_thermal import PROFILES

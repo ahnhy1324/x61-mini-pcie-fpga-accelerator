@@ -1,4 +1,4 @@
-"""Compare the P2E artwork to drilled Gerbers and draw three registration details."""
+"""Compare the P2E artwork to drilled Gerbers and draw seven before/after details."""
 
 import json
 from collections import defaultdict
@@ -14,6 +14,8 @@ from check_a3_ntc_cam_connectivity import (
     shape,
 )
 from shapely import LineString, Point, box, union_all
+from shapely.affinity import scale
+from shapely.geometry import mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "review/a3-ntc-push-pull"
@@ -23,6 +25,10 @@ DETAIL = [
     ("AUX_CT", "F", "In1", 129.13, 84.31),
     ("THERM_COLD_REF", "F", "In1", 126.48, 95.64),
     ("THERM_HOT_REF", "B", "In6", 128.87, 97.22),
+    ("KELVIN_AUX_2V5", "F", "In1", 114.45, 100.72),
+    ("KELVIN_RX_1V1", "F", "In1", 121.4, 101.775),
+    ("KELVIN_TX_1V1", "F", "In1", 123.05, 101.775),
+    ("KELVIN_SERDES_1V1", "F", "In1", 106.42, 102.68),
 ]
 
 
@@ -35,6 +41,7 @@ class Plots:
         self.cuts = union_all([g for g, plated in drill_data(z)])
         self.ground = {}
         self.tracks = defaultdict(list)
+        self.apertures = defaultdict(list)
         self.widths = defaultdict(set)
         self.via = defaultdict(list)
         for layer in ("In1", "In6", "F", "B", "In2", "In3", "In4", "In5"):
@@ -51,12 +58,24 @@ class Plots:
                 if isinstance(o, Line):
                     self.tracks[net(o), layer].append(LineString([(o.x1, o.y1), (o.x2, o.y2)]))
                     self.widths[net(o), layer].add(o.aperture.diameter)
+                    self.apertures[net(o), layer].append(o.aperture.diameter)
                 if (
                     layer == "In1"
                     and isinstance(o, Flash)
                     and dict(o.aperture.attrs or ()).get(".AperFunction") == ("ViaPad",)
                 ):
                     self.via[net(o)].append(Point(o.x, o.y).buffer(0.55))
+
+    def ribbon(self, name, layer, edge=False):
+        # Apply the aperture per segment, union the end caps, then mask the
+        # launch. Buffering the clipped centerline can count excluded copper.
+        skip = union_all(self.via[name] + ([box(99, -122, 131, -118.05)] if edge else []))
+        return union_all(
+            [
+                g.buffer(w / 2, quad_segs=48)
+                for g, w in zip(self.tracks[name, layer], self.apertures[name, layer], strict=True)
+            ]
+        ).difference(skip)
 
     def project(self, name, layer, ref, edge=False):
         line = union_all(self.tracks[name, layer])
@@ -79,6 +98,8 @@ def compare(plots, board):
             r["trace_length_mm"],
         )
         assert abs(gap.length - r[GAP]) < 0.001, (name, layer, gap.length, r[GAP])
+        copper = plots.ribbon(name, layer, r["group"] in ("PCIe_data", "REFCLK"))
+        outside = copper.difference(plots.ground[ref])
         rows.append(
             dict(
                 net=name,
@@ -86,26 +107,32 @@ def compare(plots, board):
                 plane=ref,
                 kind=r["reference_relationship"],
                 KiCad_mm=r[GAP],
+                projected_trace_gap_mm2=round(outside.area, 9),
+                outside_geometry=(
+                    mapping(scale(outside, xfact=1, yfact=-1, origin=(0, 0)))
+                    if outside.area > 1e-9
+                    else None
+                ),
+                width_mm=sorted(plots.widths[name, layer]),
+                track_mm=round(line.length, 7),
                 CAM_mm=round(gap.length, 7),
             )
         )
     assert len(rows) == 77
-    assert {r["net"] for r in rows if r["CAM_mm"] > 1e-6} <= {
-        "KELVIN_" + s for s in ("RX_1V1", "TX_1V1", "AUX_2V5", "SERDES_1V1")
-    }
+    assert not any(r["CAM_mm"] or r["KiCad_mm"] for r in rows)
     return rows
 
 
 def details(old, new):
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="784" viewBox="0 0 1240 784" font-family="Segoe UI, sans-serif">',
-        '<rect width="1240" height="784" fill="#f2f6f7"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2130" viewBox="0 0 1240 2130" font-family="Segoe UI, sans-serif">',
+        '<rect width="1240" height="2130" fill="#f2f6f7"/>',
     ]
 
     def text(x, y, t, size=18, c="#133244"):
         out.append(f'<text x="{x}" y="{y}" fill="{c}" font-weight="600" font-size="{size}">{t}</text>')
 
-    text(28, 41, "E.1b    /    Drilled Gerber reference planes", 28)
+    text(28, 41, "E.1c    /    Drilled Gerber reference planes", 28)
     text(
         28,
         75,
@@ -116,30 +143,47 @@ def details(old, new):
         out.append(f'<rect x="{x}" y="24" width="24" height="17" fill="{color}"/>')
         text(x + 33, 39, label, 17)
     report = {}
-    for i, (name, lay, ref, x, y) in enumerate(DETAIL):
+    frames = DETAIL + [
+        ("FPGA_TX_P", "F", "In1", 109.91, 106.27),
+        ("KELVIN_AUX_2V5", "F", "In1", 112.6, 100.0),
+    ]
+    for index, (name, lay, ref, x, y) in enumerate(frames):
+        i = index % 3
+        dy = index // 3 * 668
         left = 28 + 399 * i
-        text(left, 123, name, 21)
-        text(left, 151, f"{lay}.Cu   /   {ref}.Cu     •     X {x:.2f}   Y {y:.2f} mm", 16)
+        text(left, 123 + dy, name + ("  /  via edge" if index == 8 else ""), 20)
+        text(left, 151 + dy, f"{lay}.Cu   /   {ref}.Cu     •     X {x:.2f}   Y {y:.2f} mm", 16)
         for j, p in enumerate([old, new]):
-            line, gap, inside = p.project(name, lay, ref)
-            (w,) = p.widths[name, lay]
-            margin = inside.distance(p.ground[ref].boundary) - w / 2
-            area = inside.buffer(w / 2, quad_segs=48).difference(p.ground[ref]).area
+            edge = name == "FPGA_TX_P"
+            line, gap, inside = p.project(name, lay, ref, edge)
+            widths = sorted(p.widths[name, lay])
+            copper = p.ribbon(name, lay, edge)
+            outside = copper.difference(p.ground[ref])
+            area = outside.area
+            margin = copper.distance(p.ground[ref].boundary) if area < 1e-9 else None
+            key = "escape" if edge else name
             if j:
-                assert gap.length < 1e-7 and margin > 0 and area < 1e-9
-            else:
-                assert gap.length > 0.15
-            report.setdefault(name, []).append(
-                dict(
-                    centerline_gap_mm=round(gap.length, 7),
-                    width_mm=w,
-                    projected_trace_gap_mm2=round(area, 9),
-                    edge_margin_mm=round(margin, 7) if gap.is_empty else None,
-                    track_mm=round(line.length, 7),
-                    gap_to_plane_boundary_mm=round(inside.distance(p.ground[ref].boundary), 7),
+                assert gap.is_empty and area <= report[key][0]["projected_trace_gap_mm2"] + 1e-9, (
+                    name,
+                    area,
                 )
-            )
-            top = 170 + j * 282
+                if not name.startswith("KELVIN_"):
+                    assert margin and margin > 0
+            elif not edge:
+                assert gap.length > 0.15
+            if index != 8:
+                report.setdefault(key, []).append(
+                    dict(
+                        centerline_gap_mm=round(gap.length, 7),
+                        width_mm=widths,
+                        projected_trace_gap_mm2=round(area, 9),
+                        edge_margin_mm=round(margin, 7) if margin is not None else None,
+                        track_mm=round(line.length, 7),
+                        gap_to_plane_boundary_mm=round(inside.distance(p.ground[ref].boundary), 7),
+                        focus_mm=[x, y],
+                    )
+                )
+            top = 170 + j * 282 + dy
 
             def render(g, color):
                 sx, sy, s = left + 190, top + 113, 116
@@ -161,23 +205,23 @@ def details(old, new):
             out.append(f'<rect x="{left}" y="{top}" width="380" height="226" fill="#142d42"/>')
             render(p.ground[ref], "#218578")
             render(p.cuts, "#041523")
-            render(line.buffer(w / 2 + 0.016), "#122238")
-            render(line.buffer(w / 2), "#ffce66")
-            render(gap.buffer(w / 2 + 0.012), "#fc3765")
+            render(copper.buffer(0.016), "#122238")
+            render(copper, "#ffce66")
+            render(outside, "#fc3765")
             text(
                 left,
                 top + 254,
-                ("Revised" if j else "Previous") + f"     /     {gap.length:.3f} mm gap",
-                18,
+                ("E.1c" if j else "D.2") + f"   /   {gap.length:.3f} mm   /   {area:.4f} mm²",
+                17,
             )
     text(
         28,
-        764,
-        "Drill interiors removed    •    B.Cu viewed through the board    •    Geometric check only",
+        2100,
+        "Labels show the full trace outside GND    •    centre length / copper area    •    nominal geometry",
         16,
     )
-    text(1015, 764, "1 mm", 15)
-    out.append('<path d="M1080 759h116" stroke="#1d3447" stroke-width="4"/></svg>')
+    text(1015, 2100, "1 mm", 15)
+    out.append('<path d="M1080 2095h116" stroke="#1d3447" stroke-width="4"/></svg>')
     return report, "".join(out).encode()
 
 
@@ -194,10 +238,13 @@ def verify(files, board):
     for k, (a, b) in changes.items():
         assert a["width_mm"] == b["width_mm"]
     result = dict(
-        layout="E.1b",
-        reference="D.2 local paths retained in original E.1",
+        layout="E.1c",
+        reference="P2D D.2 Gerbers",
+        area_method="Union of each segment at its aperture width, minus launch masks and drilled ground copper. XY in KiCad mm.",
+        edge_windows=sum(r["projected_trace_gap_mm2"] > 0 for r in rows),
         measured=False,
         excluded="0.55 mm own via radius, PCIe and REFCLK edge at Y >= 118.05 mm",
+        tx_escape=changes.pop("escape"),
         changes=changes,
         windows=rows,
     )

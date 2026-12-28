@@ -75,7 +75,7 @@ def sheet(b, folder):
     path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
-        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1b - switched slot")
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1c - switched slot")
 
         def remove(prefix):
             return substitute(t, _expression(t, t.index(prefix)), "")
@@ -476,6 +476,186 @@ def refine_references(b):
     }, edits
 
 
+def kelvin_paths(b):
+    """E.1c. Retain the via map, the Kelvin pickoffs and the PCIe escape routing."""
+    # Coordinates are in mm. The second NTC leg and the far end of the SerDes
+    # pickoff stay in place. Only cut whole segments between known endpoints.
+    paths = {
+        "THERM_COOL": (
+            pcb.In1_Cu,
+            101600,
+            25,
+            [
+                (105.57, 102.69),
+                (103.18, 100.3),
+                (103.18, 100.04),
+                (103.7, 99.52),
+                (104.61, 99.52),
+                (105.02, 99.11),
+                (105.02, 98.96),
+                (105.98, 98),
+                (105.98, 97.17),
+                (106.6, 96.55),
+                (108.68, 96.55),
+                (109.64, 97.51),
+                (110.29, 97.51),
+                (111.79, 99.01),
+                (113.6, 99.01),
+                (114.5, 98.11),
+                (118.08, 98.11),
+                (118.47, 98.5),
+                (121.26, 98.5),
+                (121.48, 98.28),
+                (126.72, 98.28),
+                (127.5, 97.5),
+                (128.6, 97.5),
+            ],
+        ),
+        "THERM_WARM": (
+            pcb.In1_Cu,
+            101600,
+            30,
+            [
+                (103.65, 103.65),
+                (104.88, 103.65),
+                (106.42, 105.19),
+                (107.71, 105.19),
+                (108.52, 104.38),
+                (108.96, 104.38),
+                (109.66, 105.08),
+                (109.66, 105.44),
+                (109.865, 105.645),
+                (110.99, 105.645),
+                (112.285, 104.35),
+                (115.305, 104.35),
+                (116.205, 105.25),
+                (122.14, 105.25),
+                (124.11, 103.28),
+                (125.41, 103.28),
+                (125.78, 103.65),
+                (125.97, 103.65),
+                (126.28, 103.34),
+                (126.28, 102.65),
+                (126.94, 101.99),
+                (127.24, 101.99),
+                (127.53, 101.7),
+                (127.53, 100.41),
+                (128.01, 99.93),
+                (128.79, 99.93),
+                (129.34, 99.38),
+                (129.34, 96.51),
+                (128.44, 95.61),
+                (128.44, 95.31),
+                (127.68, 94.55),
+            ],
+        ),
+        "SENSE_SERDES_1V1": (
+            pcb.In1_Cu,
+            125000,
+            8,
+            [
+                (105.475, 100.6),
+                (105.695, 100.6),
+                (106.26, 100.035),
+                (106.26, 98.41),
+                (106.55, 98.12),
+                (107.92, 98.12),
+                (108.23, 97.81),
+                (109.1, 97.81),
+                (109.24, 97.95),
+                (110.36, 97.95),
+                (111.8, 99.39),
+                (113.65, 99.39),
+                (114.56, 98.48),
+                (116.89, 98.48),
+                (117.02, 98.35),
+                (117.95, 98.35),
+                (118.38, 98.78),
+                (122.1, 98.78),
+                (122.548, 99.228),
+                (123.1, 99.228),
+            ],
+        ),
+        "THERM_NTC": (
+            pcb.In1_Cu,
+            125000,
+            9,
+            [
+                (113.4, 98.4),
+                (113.77, 98.4),
+                (114.45, 97.72),
+                (116.4, 97.72),
+                (117.13, 96.99),
+                (119.01, 96.99),
+                (120.25, 98.23),
+                (121.13, 98.23),
+                (121.51, 97.85),
+                (126.45, 97.85),
+            ],
+        ),
+        "KELVIN_SERDES_1V1": (
+            pcb.F_Cu,
+            125000,
+            5,
+            [
+                (105.55, 99.04),
+                (105.55, 99.57),
+                (105.17, 99.95),
+                (104.35, 99.95),
+                (104.135, 100.165),
+                (104.135, 100.355),
+                (106.98, 103.2),
+            ],
+        ),
+    }
+
+    def vec(point):
+        return pcb.VECTOR2I(*(round(a * 1e6) for a in point))
+
+    for name, (layer, width, count, points) in paths.items():
+        old = []
+        for t in b.GetTracks():
+            if t.Type() != pcb.PCB_TRACE_T or t.GetNetname() != name or t.GetLayer() != layer:
+                continue
+            xs = (t.GetStart().x, t.GetEnd().x)
+            if name == "THERM_NTC" and min(xs) >= 126450000:
+                continue
+            if name == "KELVIN_SERDES_1V1" and max(xs) > 106980000:
+                continue
+            assert t.GetWidth() == width
+            old.append(t)
+        assert len(old) == count, (name, len(old))
+        ends = set()
+        for t in old:
+            for p in (t.GetStart(), t.GetEnd()):
+                ends.symmetric_difference_update({(p.x, p.y)})
+            b.Delete(t)
+        assert ends == {tuple(vec(p)) for p in (points[0], points[-1])}, name
+        for a, c in zip(points, points[1:]):
+            dx, dy = [round(abs(u - v) * 1e6) for u, v in zip(a, c)]
+            assert (dx == 0 or dy == 0 or dx == dy) and max(dx, dy) > 0, (name, a, c)
+            t = pcb.PCB_TRACK(b)
+            t.SetLayer(layer)
+            t.SetWidth(width)
+            t.SetNet(b.FindNet(name))
+            t.SetStart(vec(a))
+            t.SetEnd(vec(c))
+            b.Add(t)
+
+    # Tie the existing In1 TX escape ground strip into the main pour in
+    # the channel above CFG0. Check the union again after subtracting drills.
+    z = pcb.ZONE(b)
+    z.SetLayer(pcb.In1_Cu)
+    z.SetNet(b.FindNet("GND"))
+    z.SetLocalClearance(150000)
+    z.SetMinThickness(150000)
+    z.SetAssignedPriority(900)
+    z.Outline().NewOutline()
+    for p in [(109.2, 105.49), (111.39, 105.49), (111.39, 106.32), (109.2, 106.32)]:
+        z.Outline().Append(vec(p))
+    b.Add(z)
+
+
 def stage(root, cli):
     assert root.resolve().is_relative_to(Path("build").resolve())
     with ZipFile(CARD) as z:
@@ -491,7 +671,8 @@ def stage(root, cli):
     sheet(b, path.parent)
     route(b)
     refine_references(b)
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1b - switched slot")
+    kelvin_paths(b)
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1c - switched slot")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)
