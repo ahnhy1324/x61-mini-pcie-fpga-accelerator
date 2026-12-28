@@ -9,16 +9,45 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}a{color:var(--blue);text-underline-offset:3px}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1688b9;outline-offset:4px}header{background:var(--nav);color:white;border-bottom:5px solid #22a9b3;padding:28px max(24px,calc((100vw - 1256px)/2))}.eyebrow{font-size:12px;letter-spacing:1.6px;color:#a7d0e0}h1{font-size:30px;line-height:1.3;margin:6px 0 9px}header p{margin:0;color:#d0e0e9;max-width:970px}.toplinks{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}.toplinks a{color:#bce7f1}main{max-width:1304px;margin:auto;padding:24px}h2{font-size:21px;margin:0 0 8px}h3{font-size:17px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.controls{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);padding:16px 20px;border-radius:7px;margin-bottom:18px}.quantity{display:flex;gap:6px}.quantity button{border:1px solid #aebfc9;background:#fff;color:var(--ink);padding:8px 21px;border-radius:5px;font-weight:650}.quantity button[aria-pressed=true]{color:#fff;background:var(--nav);border-color:var(--nav)}.controls p{margin:0;font-size:12px}.notice{background:#fff6df;border:1px solid #dfcc99;border-left:4px solid #c18a24;padding:13px 17px;margin:0 0 20px;color:#654711}.summary{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}.cardhead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}.cardhead p{font-size:12px;color:var(--muted);margin:4px 0 0}.badge{display:inline-block;align-self:flex-start;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:650;white-space:nowrap;background:#e5eef3;color:#34546a}.badge.warn{background:#fff0d0;color:#714c0f}.pricebody{padding:19px 20px}.pricebody .label{font-size:12px;color:var(--muted)}.big{font-size:34px;font-weight:680;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.7px}.big .usd{font-size:17px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:8px}.perboard{font-size:12px;color:var(--muted);margin:7px 0 12px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid #e0e8ed}.metrics strong{font-size:16px;font-weight:650;display:block}.metrics span{font-size:12px;color:var(--muted)}.boundary{font-size:12px;background:#f5f8fa;border-top:1px solid var(--line);padding:12px 20px;min-height:80px}.boundary p{margin:0 0 5px}.section{margin-top:28px}.sectionlead{font-size:13px;color:var(--muted);margin:0 0 14px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:7px;background:white}table{border-collapse:collapse;width:100%;min-width:830px;text-align:left;font-size:13px}th{font-size:12px;font-weight:650;color:#496172;background:#e6eef3;white-space:nowrap}th,td{padding:13px 15px;border-bottom:1px solid #dce4e9;vertical-align:top}tbody tr:last-child td{border-bottom:0}.money{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;font-weight:650}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px;max-width:240px}.unknown{color:#6a7580;font-size:12px}.restriction{color:var(--amber);font-size:12px;max-width:240px}.detailsgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.detailsbox{background:#fff;border:1px solid var(--line);border-radius:7px;padding:16px 20px}details+details{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}summary{cursor:pointer;font-weight:600}dl{display:grid;grid-template-columns:135px 1fr;gap:7px 12px;font-size:12px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.detailnotes{padding-left:18px;font-size:12px;color:var(--amber)}.detailnotes li{margin:6px 0}.inline-source{font-size:12px}.feehead{background:#e2ebf2;color:#315369;font-weight:650;padding:12px 16px;font-size:13px;border:1px solid #c0d1dd;border-bottom:0;border-radius:7px 7px 0 0}.feehead+.tablewrap{border-radius:0 0 7px 7px}.fee-note{font-size:12px;color:var(--muted);margin:10px 0}.finalboundary{background:#e0ebf1;border-left:4px solid #176b91;padding:16px 20px;font-size:13px}.finalboundary p{margin:5px 0}footer{padding:20px 24px 35px;text-align:center;color:var(--muted);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 @media(max-width:800px){.summary,.detailsgrid{grid-template-columns:1fr}.controls{align-items:flex-start;flex-direction:column}.big{font-size:29px}.quantity button{padding:8px 25px}main{padding:17px}header{padding:22px 18px}h1{font-size:25px}.cardhead{padding:15px 17px}.pricebody{padding:16px 17px}.boundary{padding:12px 17px;min-height:0}dl{grid-template-columns:105px 1fr}}
 @media print{header{background:#fff;color:var(--ink);padding:15px}header p,.eyebrow{color:var(--muted)}.toplinks,.controls{display:none}main{padding:10px}.card,.tablewrap,.detailsbox{break-inside:avoid}.big{font-size:26px}.summary{gap:12px}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:7px}.section{margin-top:16px}}
+#p2e-budget select{padding:6px 24px 6px 8px;border:1px solid #95b2c2;border-radius:5px;background:#f5f9fb;color:var(--ink);font:inherit}
+#p2e-budget .controls{justify-content:flex-start}
+#p2e-budget label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#p2e-budget input{accent-color:#106477;width:16px;height:16px}
+@media(max-width:800px){
+ #p2e-budget table,#p2e-budget tbody,#p2e-budget tr{display:block;min-width:0;width:100%}
+ #p2e-budget thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #p2e-budget th,#p2e-budget td{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap;white-space:normal;padding:10px 12px;text-align:right}
+ #p2e-budget td:before{content:attr(data-label);color:#465e70;margin-right:auto}
+ #p2e-budget td:last-child{background:#e2f2f1}
+ #p2e-budget .sub{margin:0}
+ #p2e-budget select{min-width:100px}
+}
 </style>
 </head>
 <body>
 <header>
 <div class="eyebrow">X61 ACCELERATOR / INTERFACE BENCH</div>
 <h1>PCB 제작 견적 비교</h1>
-<p>실제 크기와 가공 옵션을 입력한 잠정 기판 가격입니다. 부품·실장·배송·세금을 구분하며, 최종 제조 승인이나 발주를 뜻하지 않습니다.</p>
+<p>E.1h 카드와 B1.14-ME 지그의 구매 조건별 소계를 비교합니다. 부품·실장·배송·세금을 구분하며, 최종 제조 승인이나 발주를 뜻하지 않습니다.</p>
 <div class="toplinks"><a href="index.html">← CAD·3D·아트웍 검토</a><a href="environment.html">EMI·열·노이즈</a><a href="../docs/manufacturing-estimate.md">상세 견적 문서</a><a href="../docs/manufacturing/quote-observations.json">가격·옵션 원본</a></div>
 </header>
 <main>
+<section class="section" id="p2e-budget" aria-labelledby="cost-heading">
+<h2 id="cost-heading">E.1h 가속카드와 B1.14-ME 지그</h2>
+<p class="sectionlead">새 KiCad 실장 접점과 BOM을 대조했습니다. 카드 기판비는 PCBWay의 이전 8층 가격, 지그 기판비는 JLCPCB의 이전 4층 가격입니다. 양면 실장에는 JLCPCB의 공개 요율을 적용했습니다. 제조사 확정 견적과 납기는 아직 없습니다.</p>
+<div class="controls" style="flex-wrap:wrap;gap:12px">
+<label>카드 <select id="cost-card"><option value="0">제외</option><option value="5" selected>5장</option><option value="10">10장</option><option value="20">20장</option></select></label>
+<label>지그 <select id="cost-bench"><option value="0">제외</option><option value="5" selected>5장</option><option value="10">10장</option><option value="20">20장</option></select></label>
+<label><input type="checkbox" id="cost-reel"> 정밀저항 3종 릴 구매</label>
+<label><input type="checkbox" id="cost-tray"> U1 90개 트레이 구매</label>
+<label><input type="checkbox" id="cost-r12"> R12 1,000개 영국 가격 적용</label>
+</div>
+<div aria-live="polite"><strong id="cost-total" style="display:block;font-size:clamp(20px,3vw,30px);margin:14px 0 5px;overflow-wrap:anywhere"></strong><p id="cost-explanation" class="sectionlead"></p></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">설계와 수량</th><th scope="col">기판·반영 운임</th><th scope="col">양면 실장</th><th scope="col">부품</th><th scope="col">예상 소계</th></tr></thead><tbody id="cost-table"></tbody></table></div>
+<p class="fee-note">카드 부품의 기본값은 조립사 재고로 소량 공급이 가능하다는 가정입니다. 릴과 트레이를 선택하면 사용분 단가를 빼고 포장 전체 가격을 넣습니다. 지그 운임, 호스트, 계측 카드, 특수 공정 추가비와 세금은 별도입니다.</p>
+<p><a href="../docs/manufacturing/p2e-me-budget.md">기판·실장·부품별 산출 근거</a> · <a href="../docs/data/p2e-me-budget.json">품번별 단가</a> · <a href="../docs/manufacturing/a3-p2e-rfq.md">카드 제조 검토서</a> · <a href="index.html#p2e">E.1h 검토</a></p>
+</section>
+<h2 style="margin-top:36px">이전 판본의 공정과 비용 기록</h2>
 <section class="section" id="current-a3-rfq">
 <h2>저상형 A3 · TMP303C SPI 비교판 제작 견적</h2>
 <p>PCBWay Advanced 견적 요청 자료입니다. 8층, 실장 275개, Gerber 15개, 홀·슬롯 656개, Type VII 166곳과 C1–C4 검사 쿠폰을 포함했습니다. Ø0.182/0.232 mm 공구와 반경 방향 20 µm 공정 여유를 적용한 3 mil 검토에서 Type VII 87곳은 업체의 실제 공정 확인이 필요합니다.</p>
@@ -32,14 +61,14 @@
 <p><a href="a3-ntc-push-pull/A3-NTC-C2-section-map.png">비아와 드릴 절단 위치도</a> · <a href="a3-ntc-push-pull/A3-NTC-C2-via-coupon.zip">NTC판 C2 검사 쿠폰 KiCad·Gerber·STEP ZIP</a></p>
 <p>견적 ZIP의 Small-Lot 폴더에 산업용 −7I FPGA와 컷테이프 정밀저항을 적용한 별도 18장 회로도, BOM·CPL, 전원 여유 계산이 있습니다. PCB·스텐실은 기본안과 공용입니다.</p>
 </section>
-<section class="section" id="a3-previous-rfq"><h2>이전 A3 273개 실장판의 공정 기록</h2><p>8층 Gerber 15개, 홀·슬롯 656개, Type VII 168곳, 실장 273개. A3의 1.50 mm 키는 면당 25.70 mm를 먼저 모따기한 뒤 라우팅하는 순서를 CAM 검토에 포함했습니다. 비아 12곳을 옮겨 Ø0.190/0.240 mm 보정 공구 기준 최소 간격을 0.294655 mm로 확보했습니다. 11 mil 미만은 0쌍입니다. 접지 Type VII 비아 3곳의 내층 랜드 8개를 추가로 보강하고 인접 DONE_BUF 비아를 0.015 mm 옮겼습니다. 보정 공구 +40 µm와 반경 손실 20 µm 가정에서 연결 동박 3 mil 미달은 84 → 82곳입니다. 실제 공정 기준은 업체 CAM에서 확인합니다. C1은 U1 마스크 정합을, C2는 도금·환형 링과 가장 가까운 두 홀 사이의 절연재 폭을 확인합니다.</p><p><a href="../docs/manufacturing/a3-tps3898-rfq.md#공개-제작-후기와-업체-후보">제작 후기와 업체 후보</a> · <a href="assets/manufacturing/a3-tps3898-contact-bevel.svg">골드핑거 가공 도면</a> · <a href="assets/manufacturing/a3-c3-bevel-3d.png">모따기 3D</a> · <a href="../docs/manufacturing/a3-c3-bevel-measurement.csv">초도 치수 기록표</a> · <a href="a3-60r-first-article-rfq.zip">60 Ω 초도 제작·조립 견적 ZIP</a> · <a href="a3-direct-monitor/A3-60R-schematic.pdf">초도 회로도 17장</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md">수량별 예산과 가공 조건</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md#pcbway-상세-공정과-보정-공구-대조">보정 공구·마스크 공차</a> · <a href="assets/manufacturing/a3-c1-mask-coupon.svg">C1 거버 확대</a> · <a href="a3-c1-mask-coupon.zip">C1 검사 쿠폰 ZIP</a> · <a href="assets/manufacturing/a3-c2-section-map.png">C2 단면 위치</a> · <a href="a3-c2-via-coupon.zip">C2 쿠폰 ZIP</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md#층별-환형-링">내·외층 링 비교</a> · <a href="assets/manufacturing/a3-tps3898-type-vii-rings.svg">Type VII 보강 지도</a> · <a href="assets/manufacturing/a3-tps3898-done-via-lands.png">현행 접지 랜드와 DONE_BUF 위치</a> · <a href="assets/manufacturing/a3-tps3898-final-inner-lands.png">이전 In2–In5 추가 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-inner-ring-map.svg">이전 In2–In5 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-reference-ring-map.svg">In1·In6 기준면 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-small-vias.svg">작은 비아 위치와 여유</a> · <a href="assets/manufacturing/a3-tps3898-via-land-update.svg">Ø0.15 mm 비아 보강 10곳</a> · <a href="assets/manufacturing/a3-tps3898-0p20-via-lands.svg">Ø0.20 mm 비아 보강 51곳</a> · <a href="assets/artwork/card-tps3898/A3-BG381-apertures.png">U1 마스크·페이스트 전후 비교</a></p></section>
-<section class="section" id="a3-bare-board-test"><h2>A3 베어보드 전기검사</h2><p>켈빈 넷타이 7곳을 동박 Gerber로 확인해 검사 파일에 반영했습니다. 현행 <a href="#current-ntc-rfq">NTC 초도판</a>은 1,987개 레코드와 422개 물리 그룹을 제공합니다. 아래 SPI 비교판에는 1,955개 레코드와 418개 그룹이 있습니다. U13의 네 패드는 상면 마스크 개구를 확인해 접근 표기를 수정했습니다.</p><figure><a href="assets/manufacturing/a3-bare-board-access.svg"><img src="assets/manufacturing/a3-bare-board-access.svg" alt="NT8의 상면 동박 브리지와 U13의 동박 및 마스크 개구" style="width:100%;height:auto"></a></figure><p><a href="../docs/manufacturing/a3-bare-board-test.md">검사 방법과 일곱 넷타이 계측점</a> · <a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">최신 IPC-D-356·프로브 좌표가 든 ZIP</a></p></section>
+<section class="section" id="a3-previous-rfq"><h2>이전 A3 273개 실장판의 공정 기록</h2><p>8층 Gerber 15개, 홀·슬롯 656개, Type VII 168곳, 실장 273개. A3의 1.50 mm 키는 면당 25.70 mm를 먼저 모따기한 뒤 라우팅하는 순서를 CAM 검토에 포함했습니다. 비아 12곳을 옮겨 Ø0.190/0.240 mm 보정 공구 기준 최소 간격을 0.294655 mm로 확보했습니다. 11 mil 미만은 0쌍입니다. 접지 Type VII 비아 3곳의 내층 랜드 8개를 추가로 보강하고 인접 DONE_BUF 비아를 0.015 mm 옮겼습니다. 보정 공구 +40 µm와 반경 손실 20 µm 가정에서 연결 동박 3 mil 미달은 84 → 82곳입니다. 실제 공정 기준은 업체 CAM에서 확인합니다. C1은 U1 마스크 정합을, C2는 도금·환형 링과 가장 가까운 두 홀 사이의 절연재 폭을 확인합니다.</p><p><a href="../docs/manufacturing/a3-tps3898-rfq.md#공개-제작-후기와-업체-후보">제작 후기와 업체 후보</a> · <a href="assets/manufacturing/a3-tps3898-contact-bevel.svg">골드핑거 가공 도면</a> · <a href="assets/manufacturing/a3-c3-bevel-3d.png">모따기 3D</a> · <a href="../docs/manufacturing/a3-c3-bevel-measurement.csv">초도 치수 기록표</a> · <a href="a3-60r-first-article-rfq.zip">60 Ω 초도 제작·조립 견적 ZIP</a> · <a href="a3-direct-monitor/A3-60R-schematic.pdf">초도 회로도 17장</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md">수량별 예산과 가공 조건</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md#pcbway-상세-공정과-보정-공구-대조">보정 공구·마스크 공차</a> · <a href="assets/manufacturing/a3-c1-mask-coupon.svg">C1 거버 확대</a> · <a href="a3-c1-mask-coupon.zip">C1 검사 쿠폰 ZIP</a> · <a href="assets/manufacturing/a3-c2-section-map.png">C2 단면 위치</a> · <a href="a3-c2-via-coupon.zip">C2 쿠폰 ZIP</a> · <a href="../docs/manufacturing/a3-tps3898-rfq.md#층별-환형-링">내·외층 링 비교</a> · <a href="assets/manufacturing/a3-tps3898-type-vii-rings.svg">Type VII 보강 지도</a> · <a href="assets/manufacturing/a3-tps3898-done-via-lands.png">당시 접지 랜드와 DONE_BUF 위치</a> · <a href="assets/manufacturing/a3-tps3898-final-inner-lands.png">이전 In2–In5 추가 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-inner-ring-map.svg">이전 In2–In5 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-reference-ring-map.svg">In1·In6 기준면 보강 위치</a> · <a href="assets/manufacturing/a3-tps3898-small-vias.svg">작은 비아 위치와 여유</a> · <a href="assets/manufacturing/a3-tps3898-via-land-update.svg">Ø0.15 mm 비아 보강 10곳</a> · <a href="assets/manufacturing/a3-tps3898-0p20-via-lands.svg">Ø0.20 mm 비아 보강 51곳</a> · <a href="assets/artwork/card-tps3898/A3-BG381-apertures.png">U1 마스크·페이스트 전후 비교</a></p></section>
+<section class="section" id="a3-bare-board-test"><h2>A3 베어보드 전기검사</h2><p>켈빈 넷타이 7곳을 동박 Gerber로 확인해 검사 파일에 반영했습니다. 이전 <a href="#current-ntc-rfq">NTC 초도판</a>은 1,987개 레코드와 422개 물리 그룹을 제공합니다. 아래 SPI 비교판에는 1,955개 레코드와 418개 그룹이 있습니다. U13의 네 패드는 상면 마스크 개구를 확인해 접근 표기를 수정했습니다.</p><figure><a href="assets/manufacturing/a3-bare-board-access.svg"><img src="assets/manufacturing/a3-bare-board-access.svg" alt="NT8의 상면 동박 브리지와 U13의 동박 및 마스크 개구" style="width:100%;height:auto"></a></figure><p><a href="../docs/manufacturing/a3-bare-board-test.md">검사 방법과 일곱 넷타이 계측점</a> · <a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">SPI판 IPC-D-356·프로브 좌표가 든 ZIP</a></p></section>
 <section class="section" id="a3-c4-tdr"><h2>A3 C4 · 양면 차동 임피던스</h2><p>100 Ω와 90 Ω 시험선을 각 면에 배치했습니다. A3와 같은 명목 8층 단면을 쓰며, 균일부는 각 150 mm입니다. 실제 압착 단면과 TDR 파형은 초도 패널에서 확인합니다.</p><figure><a href="assets/manufacturing/a3-c4-tdr-cam.png"><img src="assets/manufacturing/a3-c4-tdr-cam.png" alt="A3 C4 상·하면의 90 Ω와 100 Ω 시험선 및 프로브 접점" style="width:100%;height:auto"></a></figure><p><a href="A3-C4-tdr-coupon.zip">C4 KiCad·CAM·STEP·측정표 ZIP</a> · <a href="../docs/manufacturing/a3-c4-tdr-coupon.md">패널 가공과 TDR 판정</a></p></section>
-<div class="controls"><div><div class="small muted" style="margin-bottom:7px">한 설계당 제작 수량</div><div class="quantity" role="group" aria-label="제작 수량"><button type="button" data-quantity="5" aria-pressed="true">5장</button><button type="button" data-quantity="10" aria-pressed="false">10장</button><button type="button" data-quantity="20" aria-pressed="false">20장</button></div></div><p id="fx"></p></div>
+<div class="controls"><div><div class="small muted" style="margin-bottom:7px">아래 이전 판본의 제작 수량</div><div class="quantity" role="group" aria-label="제작 수량"><button type="button" data-quantity="5" aria-pressed="true">5장</button><button type="button" data-quantity="10" aria-pressed="false">10장</button><button type="button" data-quantity="20" aria-pressed="false">20장</button></div></div><p id="fx"></p></div>
 <div id="selection-status" class="sr-only" aria-live="polite"></div>
 <section class="section" id="current-budget">
 <h2>A3 NTC·A3 SPI·B1.11 제작 예산</h2>
-<p class="sectionlead">현행 구매 BOM과 배치 좌표를 대조했습니다. 기판가는 이전 공개 계산기, 실장비는 공개 요금 모델, 부품비는 동일 품번의 표시 단가와 일부 수동소자의 대표 단가를 반영했습니다.</p>
+<p class="sectionlead">각 판본의 구매 BOM과 배치 좌표를 대조했습니다. 기판가는 이전 공개 계산기, 실장비는 공개 요금 모델, 부품비는 동일 품번의 표시 단가와 일부 수동소자의 대표 단가를 반영했습니다.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">보드</th><th scope="col">기판·운임 이력</th><th scope="col">실장 모델</th><th scope="col">부품 예산</th><th scope="col">합산 계획값</th></tr></thead><tbody id="current-cost-rows"></tbody></table></div>
 <p class="fee-note">기판비는 TPS2553 A3와 B1.2의 계산기 관측값을 사용했습니다. A3 정밀저항 3종 릴, C1–C4 가공·계측, 0.08 mm 특수 스텐실과 SPI·X-ray 견적은 별도입니다. 벤치 운임, Pi 5·기구·하네스, 세금과 부품 배송은 별도입니다. <a href="../docs/manufacturing/a3-stencil-first-article.md">A3 스텐실 견적 조건</a></p>
 <p id="small-lot-cost"></p>
@@ -79,6 +108,32 @@ const krwShort=v=>new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimum
 const price=v=>`<span class="money">${usd(v)}</span><span class="sub">약 ${krw(v)}</span>`;
 const missing=label=>`<span class="unknown">${esc(label||'미확인')}</span>`;
 let quantity=5;
+function assemblyPlan(){
+ const selected=[Number($('cost-card').value),Number($('cost-bench').value)];
+ const flags=['reel','tray','r12'].map(id=>{
+   const el=$('cost-'+id);el.disabled=!selected[0];return !el.disabled&&el.checked;
+ });
+ const [reel,tray,r12]=flags;
+ const range=values=>values.map(usd).join(' – ');
+ const combined=[0,0], rows=[];
+ for(const [i,name] of ['E.1h','B1.14-ME'].entries()){
+   const n=selected[i]; if(!n)continue;
+   const board=payload.activeCosts[name], row=board.lots.find(l=>l.quantity===n);
+   const changes=[0,1].map(j=>i?0:(reel?row.full_three_reels[j]-row.subtotal[j]:0)+(tray?row.tray_delta:0)-(r12?row.r12_deduction[j]:0));
+   const extra=!i&&r12?' + £1,170':'';
+   const adjusted=values=>values.map((v,j)=>v+changes[j]);
+   const total=adjusted(row.subtotal);
+   total.forEach((v,j)=>combined[j]+=v);
+   rows.push('<tr><th scope="row" style="background:white;color:var(--ink)">'+name+' · '+n+'장<span class="sub">장당 실장 '+board.fitted+'개</span></th><td>'+usd(row.pcb)+'<span class="sub">'+(row.freight?'운임 '+usd(row.freight):'운임 별도')+'</span></td><td>'+range(row.assembly)+'</td><td>'+range(adjusted(row.parts))+extra+'</td><td><strong>'+range(total)+extra+'</strong></td></tr>');
+ }
+ $('cost-table').innerHTML=rows.join('');
+ const labels=document.querySelectorAll('#p2e-budget thead th');
+ for(const td of $('cost-table').querySelectorAll('td'))td.dataset.label=labels[td.cellIndex].textContent;
+ $('cost-total').textContent=rows.length?range(combined)+(r12?' + £1,170':''):'제작 수량을 선택하세요';
+ $('cost-explanation').textContent=rows.length?['카드 '+selected[0]+'장','지그 '+selected[1]+'장',reel?'R9·R104·R105·R110·R111 릴 3개':'',tray?'FPGA 트레이 1개':'',r12?'R12 릴 1개':''].filter(Boolean).join(' · '):'';
+}
+for(const k of ['card','bench','reel','tray','r12'])$('cost-'+k).addEventListener('change',assemblyPlan);
+assemblyPlan();
 const quoteFor=b=>data.quotes.find(q=>q.board===b.id&&q.vendor===b.preferredVendor);
 const rowFor=q=>q.quantities.find(x=>x.quantity===quantity);
 const shipping=r=>r?.shipments?.find(s=>s.carrier==='SF Express')||r?.shipments?.[0];

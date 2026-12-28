@@ -2,6 +2,8 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+[E.1h와 B1.14-ME 수량별 예산](docs/manufacturing/p2e-me-budget.md) · [카드와 지그 수량을 따로 선택](review/manufacturing.html#p2e-budget) · 5장씩 소량 공급 가정 $2,720–2,838. 정밀저항 릴·FPGA 트레이·특수 공정비와 수급은 별도 확인이 필요합니다.
+
 **[P2E E.1h · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
 
 [D.2와 E.1h 거버 비교](review/a3-ntc-push-pull/A3-P2E-planes.svg) · [접지면과 감지선 확대](review/environment.html#geometry-title) · [배선 변경과 남은 시험](docs/emi-noise-layout.md)

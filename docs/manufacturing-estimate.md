@@ -1,15 +1,15 @@
 # 제작업체 비교와 잠정 견적
 
-저상형 A3와 B1.9의 최신 구매 BOM에 적용한 5·10·20장 합산 계획값, FPGA·정밀저항 조달 제약과 독립 호스트 비용은 [현행 A3와 B1.9 예산](manufacturing/current-board-budget.md)에 있다.
+현재 가속카드와 인터페이스 벤치는 [E.1h·B1.14-ME 소량 조달과 릴 구매 비용](manufacturing/p2e-me-budget.md)을 기준으로 한다. [수량별 비교](../review/manufacturing.html#p2e-budget)에서 카드와 지그 수량을 각각 바꿀 수 있다. 아래는 이전 설계의 산출 이력이다.
 
 
-현행 **TPS259470A 저상형 A3**의 공구 직경과 144개 소구경 비아·40개 Type VII 검사에는 [현행 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)와 [현행 비아 원자료](data/a3-tps3898-drill-envelope.json)를 사용한다. 아래 140개 비아·39개 Type VII 표는 이전 TPS2553 시험판의 계산 기록이다.
+당시 **TPS259470A 저상형 A3**의 공구 직경과 144개 소구경 비아·40개 Type VII 검사에는 [당시 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)와 [당시 비아 원자료](data/a3-tps3898-drill-envelope.json)를 사용한다. 아래 140개 비아·39개 Type VII 표는 이전 TPS2553 시험판의 계산 기록이다.
 
 ## TPS2553 A3와 B1의 견적 및 업체 선정
 
 이 페이지에서 A3는 메인 브랜치의 TPS2553 8층 판본을 가리킨다. TPS259470A 저상형과 TMP303C의 BOM·CAM은 각 시험 ZIP에서 확인한다. [저상형 시험판](a3-u2-low-profile.md)
 
-A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PCBWay에서 A3 현행 8층, 1.0 mm급, 최소 CAD 홀 0.15 mm에 맞춰 공개 계산기를 실행했다. B1 가격은 2026-09-05 관측 이력이다. A3는 2026-12-05에 조사했고, 한화는 2026-12-04 ECB 교차환율 **$1 ≈ 1,319.85원**을 적용했다. [공개 계산기](https://www.pcbway.com/HighQualityOrderOnline.aspx) · [ECB 환율 발표 자료](https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261204/?com.dotmarketing.htmlpage.language=1)
+A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PCBWay에서 A3 당시 8층, 1.0 mm급, 최소 CAD 홀 0.15 mm에 맞춰 공개 계산기를 실행했다. B1 가격은 2026-09-05 관측 이력이다. A3는 2026-12-05에 조사했고, 한화는 2026-12-04 ECB 교차환율 **$1 ≈ 1,319.85원**을 적용했다. [공개 계산기](https://www.pcbway.com/HighQualityOrderOnline.aspx) · [ECB 환율 발표 자료](https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261204/?com.dotmarketing.htmlpage.language=1)
 
 | 수량 | A3 PCBWay 기판 | 한국 DHL | A3 기판과 운임 | B1 JLCPCB 기판 이력 |
 | ---: | ---: | ---: | ---: | ---: |
@@ -19,13 +19,13 @@ A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PC
 
 A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마감은 접점 Au 30 µin/Ni 120 µin과 실장부 ENIG 2 µin이며, 45° 베벨, 내·외층 1 oz, 맞춤 적층, 임피던스 관리, Via in pad, 임피던스 및 단면 검사 보고서를 선택했다. 최종 도면을 검토한 업체 가격, 부품·실장·세금은 별도다. 제조 데이터는 로컬에서 준비했다. [수량별 검토 화면](../review/manufacturing.html) · [옵션과 체크 내역](manufacturing/quote-observations.json)
 
-**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
+**[당시 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
 
 **[B1.2 기준 CAM·조립 ZIP](../review/b1-cam-assembly-rfq.zip)**에는 4층 Gerber, PTH/NPTH Drill, IPC-D-356과 구매 BOM 43개(단면 SMT 39개, 관통홀 4개)의 좌표가 있다. 기존 기판 견적은 위 표에 기록했다. 초도용 B1.9는 구매 BOM 108개를 기준으로 계산한다. [B1.9 제조 검토 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [5·10·20장 예산](manufacturing/current-board-budget.md#수량별-계획값)
 
 ## 실제 도면 기준으로 확인할 가공 조건
 
-| 조건 | 현행 A3 CAD와 업체 비교 |
+| 조건 | 당시 A3 CAD와 업체 비교 |
 | --- | --- |
 | 완성 접점 두께 | CAD의 동박+유전체 1.0188 mm에 최소 Au/Ni를 양면에 적용하면 1.02642 mm다. 최대 1.10 mm까지 여유는 0.07358 mm이며, 유전체 압착과 도금 최대치를 합친 공차는 공급사 확인이 필요하다. |
 | 키와 베벨 | 키 폭 1.50 mm는 PCBWay 공개 분리 베벨 간격 5 mm보다 작다. 공개 모따기 높이 공차 ±0.127 mm를 삽입축 길이에 적용하면 양의 베벨 길이와 0.25 mm 완성 접점 이격을 함께 보증할 수 없다. 각 면의 삽입축 베벨 길이 **0.15 ±0.05 mm**로 가공 가능한지와 공구 진입·이탈 경로를 확인한다. [가공 확대 도면](../review/assets/manufacturing/a3-contact-bevel.svg) |
@@ -94,7 +94,7 @@ PCBWay는 ENIG와 선택적 hard gold, 20°/30°/45°/60° bevel, 임피던스 �
 | 업체 / 조건 | 5장 기판 | 10장 기판 | 20장 기판 | 기록 상태 |
 |---|---:|---:|---:|---|
 | PCBWay 과거 6층 카드: bevel 45° + VIP | $810.12 / 약 109.4만원 | $815.33 / 약 110.1만원 | $825.75 / 약 111.5만원 | 6층 계산기 이력; 제작 10–11일 |
-| PCBWay 현재 8층 카드 / 최소 드릴0.15mm | 위 현행 표 참조 | 위 현행 표 참조 | 위 현행 표 참조 | 2026-12-05 잠정 계산 |
+| PCBWay 당시 8층 카드 / 최소 드릴0.15mm | 위 당시 표 참조 | 위 당시 표 참조 | 위 당시 표 참조 | 2026-12-05 잠정 계산 |
 | JLCPCB 카드: ENIG + 가공 가능한 패널 | 견적 미산출 | 견적 미산출 | 견적 미산출 | 패널 크기·bevel 조건 미확정 |
 | JLCPCB 벤치 | $87.18 / 약 11.8만원 | $98.98 / 약 13.4만원 | $122.48 / 약 16.5만원 | 기존 적층 기준; 제작 3–4일, 배송 미확인 |
 | PCBWay 벤치 | 미확인 | 미확인 | 미확인 | 공개 계산 결과 미수집 |
@@ -133,13 +133,13 @@ JLCPCB의 2026-08-20 공개 요금표에서 Standard 양면 조립의 setup $51.
 
 소계에는 setup, stencil, feeder, rigid fixture 2개, placement 확인, SMT, 수작업 및 해당 X-ray를 넣었다. 최소 SMT $0.48/장을 적용했고 feeder 종류는 PCB의 MPN 필드가 있으면 해당 품번, 없으면 값과 footprint로 묶었다. 양면별 feeder 재설정이나 실제 조달 reel 분류는 아직 확정하지 않았다. **부품, 기판, pre-reflow·취급·포장·보관 비용의 추가 적용, 배송, 세금은 제외**했다. 패널·공정·부품 승인 후 달라진다. 계산 입력과 소계는 [assembly-cost-model.json](manufacturing/assembly-cost-model.json)에 보관한다. **PCBWay 기판값과 JLC 실장비를 합쳐 동일 업체의 완성품 견적으로 만들지 않는다.**
 
-조립비 재계산의 카드 SHA-256은 `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04`, 벤치는 `c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`다. [재현 스크립트](../scripts/calculate_assembly_cost.py)는 기존 6개 비용 시나리오를 먼저 재현한 뒤 실제 CAD를 다시 센다. `--verify-model-only`로 요금 계산만 확인할 수 있고, KiCad Python에서 `--output docs/manufacturing/assembly-cost-model.json`을 주면 수량·원본 SHA를 갱신한다. 벤치의 커패시터 품번·높이 필드 변경은 실장 수와 납땜 접점 수를 바꾸지 않았고 계산 금액도 같다. 위 9월 이력은 당시 PCB의 수치다. 현행 A3에서 SMT 269부품, 1,168접점, 페이스트 개구 1,207개, 수작업 PTH 4접점, 임시 feeder 92종을 확인했다. 같은 공개 요금 모형의 공정 일부 소계는 5/10/20장 기준 **$280.07 / $331.39 / $379.64**다. [현행 계산](manufacturing/assembly-cost-model.json) · [조립 견적 BOM·CPL 및 조달 검토](manufacturing/a3-routed-procurement.md)
+[실장비 재현 코드](../scripts/calculate_assembly_cost.py)로 당시의 접점 집계와 요금을 비교할 수 있다. E.1h와 B1.14-ME는 [새 계산 코드](../scripts/p2e_me_budget.py)로 배포 ZIP의 PCB, BOM과 배치표를 다시 확인했다.
 
 부품 가격은 실제 주문 수량 단계에 맞춘다. FPGA의DigiKey90개 가격을5개 단가로 쓰지 않으며, 아래 전체 부품비 범위에서는 Mouser의MOQ1 색인 가격을 조건부 계획값으로 사용했다. 품절·이전 색인과 대표 수동소자 예산을 분리해 계산하며, 조달 가능한 확정 견적이나 상한으로 표시하지 않는다. [현재 부품 가격·범위 근거](manufacturing/component-price-check.md)
 
 PCBWay 조립 계산기는 기판과 부품비를 별도로 취급하고 파일 검토 후 정확한 비용을 정한다. 따라서 bare-PCB 가격에 홈페이지의 “조립 시작가”만 더해 완성품 예산으로 사용하지 않는다. [PCBWay 조립 견적](https://www.pcbway.com/quotesmt.aspx?f=ff)
 
-당시 299행 BOM(명시MPN49행/21종)은 DNP2·구리 기능30행을 제외해 카드당267개를 실장한다. [전체 부품비 계산](manufacturing/component-price-check.md)은90개 Ref의 표시단가와177개 Ref의 대표가격 예산을 합쳐 **5장 $489.78–630.84, 10장 $881.46–1,255.19, 20장 $1,735.23–2,510.37**(원화 5장 66.1–85.2만원 / 10장 119.0–169.5만원 / 20장 234.3–339.0만원)로 산정했다. 기판·실장·배송·세금·임의 여분은 제외하며, R12 최소 주문10개 때문에5장 시나리오에서 남는5개 비용은 포함했다. R115의 실제 품번 선정을 반영해 Stackpole10k는 카드당10개를 합산했다. 대표177개는 정확한 선정품 견적이 아니며, 표시가격 중 품절·이전 색인도 구분했다. 벤치4종 $39.33은2026-09-05 관측 이력이다. **현행 A3 기판의 공개 계산값은 이 문서 상단에 있으며, 완성 PCBA 총액은 미확정이다.**
+당시 299행 BOM(명시MPN49행/21종)은 DNP2·구리 기능30행을 제외해 카드당267개를 실장한다. [전체 부품비 계산](manufacturing/component-price-check.md)은90개 Ref의 표시단가와177개 Ref의 대표가격 예산을 합쳐 **5장 $489.78–630.84, 10장 $881.46–1,255.19, 20장 $1,735.23–2,510.37**(원화 5장 66.1–85.2만원 / 10장 119.0–169.5만원 / 20장 234.3–339.0만원)로 산정했다. 기판·실장·배송·세금·임의 여분은 제외하며, R12 최소 주문10개 때문에5장 시나리오에서 남는5개 비용은 포함했다. R115의 실제 품번 선정을 반영해 Stackpole10k는 카드당10개를 합산했다. 대표177개는 정확한 선정품 견적이 아니며, 표시가격 중 품절·이전 색인도 구분했다. 벤치4종 $39.33은2026-09-05 관측 이력이다. **당시 A3 기판의 공개 계산값은 이 문서 상단에 있으며, 완성 PCBA 총액은 미확정이다.**
 
 ## 배송·세금과 총액 계산
 

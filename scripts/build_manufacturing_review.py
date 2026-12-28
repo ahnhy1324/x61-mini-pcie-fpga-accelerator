@@ -12,6 +12,7 @@ import json
 import re
 
 from current_manufacturing_budget import PACKAGES, build as current_budget
+from p2e_me_budget import summary as active_budget
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -162,7 +163,7 @@ def main():
     budget_sources = [b110_path, b111_quote, spi_budget_path, ntc_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
                       ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]
-    payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
+    payload = {'activeCosts': active_budget(), 'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
                'b110Budget': b110['lots'], 'b111Budget': b111, 'ntcBudget': ntc,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()

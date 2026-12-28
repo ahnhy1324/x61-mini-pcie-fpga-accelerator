@@ -1,8 +1,10 @@
 # A3 초도 제작·조달 예산과 B1.9 이력
 
-현행 벤치 예산은 B1.11 통합 실장의 장당 127개 배치로 계산한다. B1.10은 양면 실장 기준액이며 이 문서의 B1.9 금액은 단면 실장 이력이다. [B1.11 수량별 예산](b1-11-quote.md) · [B1.10 기준액](b1-12v-monitor.md#조달과-양면-조립-견적) · [통합 가격 화면](../../review/manufacturing.html#current-budget)
+[E.1h와 B1.14-ME 제작 예산](p2e-me-budget.md)과 [수량·포장별 비교](../../review/manufacturing.html#p2e-budget)를 먼저 본다. **아래는 이전 판본의 가격 이력이다.**
 
-현행 A3 60 Ω 초도판과 B1.9의 구매 BOM을 CPL과 대조했다. A3는 장당 **273개 실장·90개 주문 품번**, B1.9는 **108개 실장·55개 주문 품번**이다. 5·10·20장 구매액에는 확인된 MOQ, 주문 배수와 단가 구간을 적용했다. A3의 R17·R19에는 12월 11일에 확인한 470 Ω 컷테이프 단가를, 기타 부품에는 기존 공개 단가를 적용했다. [A3 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [B1.9 제작 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [A3 공개 단가](current-bom-price-observations.json) · [B1.9 추가 단가](b1-9-price-observations.json)
+이전 벤치 예산은 B1.11 통합 실장의 장당 127개 배치로 계산한다. B1.10은 양면 실장 기준액이며 이 문서의 B1.9 금액은 단면 실장 이력이다. [B1.11 수량별 예산](b1-11-quote.md) · [B1.10 기준액](b1-12v-monitor.md#조달과-양면-조립-견적) · [통합 가격 화면](../../review/manufacturing.html#current-budget)
+
+이전 A3 60 Ω 초도판과 B1.9의 구매 BOM을 CPL과 대조했다. A3는 장당 **273개 실장·90개 주문 품번**, B1.9는 **108개 실장·55개 주문 품번**이다. 5·10·20장 구매액에는 확인된 MOQ, 주문 배수와 단가 구간을 적용했다. A3의 R17·R19에는 12월 11일에 확인한 470 Ω 컷테이프 단가를, 기타 부품에는 기존 공개 단가를 적용했다. [A3 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [B1.9 제작 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [A3 공개 단가](current-bom-price-observations.json) · [B1.9 추가 단가](b1-9-price-observations.json)
 
 ## 수량별 계획값
 
@@ -30,7 +32,7 @@ A3 장당 200개는 동일 품번의 공개 단가를, 68개는 대표 단가를
 
 ## 소량 초도 옵션 D
 
-현행 60 Ω CAM으로 견적을 요청할 수 있는 소량 조립안이다. U1을 −7I로 적용하고 R9 및 U43 감시 저항 네 개를 함께 바꾼다. 가격은 FPGA $38.39/개, R9 컷테이프, 위쪽 Vishay $0.550/개와 아래쪽 Vishay $0.517/개를 사용했다. 5·10·20장 기준 부품 구매량은 각각 FPGA와 R9 5·10·20개 및 각 분압 저항 10·20·40개다. 실제 출고에 필요한 예비 수량, 실장 자재 여유분, 배송과 세금은 추가다. [옵션 D 품번과 수치](a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d) · [업체용 옵션 명세](a3-small-lot-factory-option.md) · [수량별 재계산](../../scripts/current_manufacturing_budget.py)
+당시 60 Ω CAM으로 견적을 요청할 수 있는 소량 조립안이다. U1을 −7I로 적용하고 R9 및 U43 감시 저항 네 개를 함께 바꾼다. 가격은 FPGA $38.39/개, R9 컷테이프, 위쪽 Vishay $0.550/개와 아래쪽 Vishay $0.517/개를 사용했다. 5·10·20장 기준 부품 구매량은 각각 FPGA와 R9 5·10·20개 및 각 분압 저항 10·20·40개다. 실제 출고에 필요한 예비 수량, 실장 자재 여유분, 배송과 세금은 추가다. [옵션 D 품번과 수치](a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d) · [업체용 옵션 명세](a3-small-lot-factory-option.md) · [수량별 재계산](../../scripts/current_manufacturing_budget.py)
 
 | 수량 | 저항 5개 위치의 주문 소계 | 위 A3 합계 대비 추가 | 옵션 D 합산 계획값 |
 | --- | ---: | ---: | ---: |
