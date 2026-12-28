@@ -184,6 +184,25 @@ class Thermal(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertEqual(after["projected_trace_gap_mm2"], 0)
 
+    def test_registration_mask_and_shift(self):
+        import math
+
+        with ZipFile(CARD) as z:
+            rows = json.loads(z.read("Checks/Reference.json"))["registration"]
+        self.assertEqual(len(rows), 77)
+        self.assertEqual(sum(r["center_um"] is None for r in rows), 6)
+        boundary = [r for r in rows if r["status"] == "contact_boundary"]
+        self.assertEqual(len(boundary), 5)
+        for r in boundary:
+            self.assertEqual(r["at_mm"][1], 118.05)
+            self.assertEqual(r["center_um"], 0)
+        inside = [r for r in rows if r["status"] == "interior" and r["kind"] == "adjacent_ground"]
+        self.assertEqual(len(inside), 64)
+        for r in inside:
+            self.assertAlmostEqual(math.hypot(*r["plane_shift_to_touch_um"]), r["center_um"], delta=0.0002)
+            self.assertLessEqual(r["edge_um"], r["center_um"])
+        self.assertEqual([sum(r["center_um"] <= n for r in inside) for n in (0,10,25,50,75)], [0,3,9,15,24])
+
     def test_charge(self):
         with ZipFile(CARD) as z:
             data = z.read("Checks/CN10.json")

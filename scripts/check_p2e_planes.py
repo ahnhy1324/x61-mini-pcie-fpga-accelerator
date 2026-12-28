@@ -16,6 +16,7 @@ from check_a3_ntc_cam_connectivity import (
 from shapely import LineString, Point, box, union_all
 from shapely.affinity import scale
 from shapely.geometry import mapping
+from shapely.ops import nearest_points
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "review/a3-ntc-push-pull"
@@ -121,6 +122,56 @@ def compare(plots, board):
     assert len(rows) == 77
     assert not any(r["CAM_mm"] or r["KiCad_mm"] for r in rows)
     return rows
+
+
+def registration(p, survey, windows):
+    """Distance to first touch with the drilled ground boundary, not a board tolerance."""
+    rows = []
+    for window, signal in zip(windows, survey["sensitive_reference_plane_windows"], strict=True):
+        name, layer, plane = window["net"], window["layer"], window["plane"]
+        edge = signal["group"] in ("PCIe_data", "REFCLK")
+        _, missing, inside = p.project(name, layer, plane, edge)
+        assert missing.is_empty
+        if inside.is_empty:
+            rows.append(
+                dict(
+                    net=name,
+                    layer=layer,
+                    plane=plane,
+                    kind=window["kind"],
+                    group=signal["group"],
+                    center_um=None,
+                    status="masked",
+                )
+            )
+            continue
+        # Treat the already drilled reference as a rigid body. Keep the
+        # nominal launch masks fixed to the signal and use radial displacement.
+        boundary = p.ground[plane].boundary
+        a, b = nearest_points(inside, boundary)
+        copper = p.ribbon(name, layer, edge)
+        rows.append(
+            dict(
+                net=name,
+                layer=layer,
+                plane=plane,
+                kind=window["kind"],
+                group=signal["group"],
+                center_um=round(a.distance(b) * 1000, 4),
+                edge_um=0
+                if window["projected_trace_gap_mm2"]
+                else round(copper.distance(boundary) * 1000, 4),
+                copper_gap_mm2=window["projected_trace_gap_mm2"],
+                status="contact_boundary"
+                if edge and abs(a.y + 118.05) < 1e-7 and a.distance(b) < 1e-7
+                else "interior",
+                covered_length_mm=round(inside.length, 7),
+                at_mm=[round(a.x, 6), round(-a.y, 6)],
+                plane_shift_to_touch_um=[round((a.x - b.x) * 1000, 4), round((b.y - a.y) * 1000, 4)],
+            )
+        )
+    assert len(rows) == 77
+    return sorted(rows, key=lambda r: r["center_um"] if r["center_um"] is not None else float("inf"))
 
 
 def details(old, new):
@@ -246,6 +297,8 @@ def verify(files, board):
         excluded="0.55 mm own via radius, PCIe and REFCLK edge at Y >= 118.05 mm",
         tx_escape=changes.pop("escape"),
         changes=changes,
+        registration=registration(new, board, rows),
+        registration_model="Rigid translation of drilled ground. Launch masks stay on the trace. Each track uses its own worst direction. Distances rounded to 0.0001 um. Masked rows have no residual centerline.",
         windows=rows,
     )
     files["Checks/Reference.json"] = (json.dumps(result, indent=1) + "\n").encode()

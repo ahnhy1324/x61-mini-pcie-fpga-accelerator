@@ -156,6 +156,7 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         with ZipFile(ROOT / emi['candidate'].split('!/',1)[0]) as packaged_card:
             assert references == json.loads(packaged_card.read("Checks/Reference.json"))
         gaps = {(r['net'],r['layer']+'.Cu') for r in references['windows'] if r['CAM_mm']>0.00001}
+        payload['emi']['registration']=references['registration']
         payload['emi']['edge_checks']=sorted(
             [r for r in references['windows'] if r['projected_trace_gap_mm2']>0],
             key=lambda r:(r['kind']!='adjacent_ground',-r['projected_trace_gap_mm2']))

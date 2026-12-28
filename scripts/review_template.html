@@ -318,7 +318,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
 <div id="p2e" style="scroll-margin-top:104px">
 <h3>P2E E.1c · WWAN 절전 전원과 온도 보호</h3>
-<p>회로는 E.1과 같습니다. 8층을 유지하고 온도·기동 지연·켈빈 감지선 아래의 접지면을 보완했습니다. 거버에서 77개 구간의 중심선 공백은 0 mm입니다. <a href="environment.html#geometry-title">선폭 가장자리 27곳 확대</a> · <a href="../docs/emi-noise-layout.md">기준면과 노이즈 점검</a></p>
+<p>회로는 E.1과 같습니다. 8층을 유지하고 온도·기동 지연·켈빈 감지선 아래의 접지면을 보완했습니다. 거버 77개 구간 중 인출부만 있는 6개를 제외한 71개에서 중심선 공백은 0 mm입니다. <a href="environment.html#reg-audit">층간 정렬 여유</a> · <a href="environment.html#geometry-title">선폭 가장자리 27곳 확대</a> · <a href="../docs/emi-noise-layout.md">기준면과 노이즈 점검</a></p>
 <figure style="margin:12px 0"><a href="a3-ntc-push-pull/A3-P2E-planes.svg"><img style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-planes.svg" alt="드릴을 뺀 거버의 이전 배선과 E.1c 비교"></a>
 <figcaption class="muted small">각 쌍의 위는 D.2, 아래는 E.1c입니다. 녹색은 접지면, 노란색은 배선, 분홍색은 기준면을 벗어난 부분입니다. 숫자는 해당 층 전체 경로에서 공백의 중심선 길이와 면적입니다. AUX 감지선 중심에서 접지면 경계까지 최소 1.5 µm만 남아 제조 공차 확인이 필요합니다.</figcaption></figure>
 <p><b>8층 시험판 · 실측 전 제작 보류</b>　슬롯 3.3 V가 남아도 1.5 V가 사라지면 주전원을 끄도록 변경했습니다. 1.5 V를 공급하지 않는 슬롯에서는 기동하지 않습니다. USB-C는 카드를 분리한 상태에서 사용합니다.</p>

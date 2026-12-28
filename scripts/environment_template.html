@@ -11,7 +11,7 @@
 @media(max-width:920px){.geometry-grid,.thermal-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.board-wrap{height:590px}.review-limits{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.selection{grid-column:1/-1}.side-stack>.panel:last-child{grid-column:1/-1}}
 @media(max-width:560px){header{padding:22px 18px}h1{font-size:25px}main{padding:17px}.metrics{gap:9px}.metric{padding:12px}.metric strong{font-size:22px}.geometry-grid{display:block}.side-stack{display:block;margin-top:14px}.side-stack>.panel{margin-bottom:14px}.board-wrap{height:530px}.tripgrid{grid-template-columns:1fr}.provenance dl{grid-template-columns:1fr;gap:2px}.provenance dd{margin-bottom:9px}.toplinks{gap:10px 18px}}
 @media print{header{background:#fff;color:var(--ink);padding:12px}header p,.eyebrow{color:var(--muted)}.toplinks,.controls,.legend,.thermalcontrols{display:none}main{padding:10px}.panel,.metric,.trip{break-inside:avoid}.geometry-grid,.thermal-grid{grid-template-columns:1fr 1fr}.board-wrap{height:500px}.metrics{gap:8px}.section{margin-top:16px}.tablewrap{overflow:visible}th,td{padding:7px}.review-limits{grid-template-columns:1fr 1fr}}
-#risk-focus button{font-size:13px;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 9px}#risk-focus button[aria-pressed=true]{background:#214961;color:#fff}
+#risk-focus button{font-size:13px;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 9px}#reg-targets button[aria-pressed=true],#risk-focus button[aria-pressed=true]{background:#214961;color:#fff}
 #p2e-thermal{word-break:keep-all}
 @media(max-width:620px){#p2e-thermal table{min-width:0;table-layout:fixed;width:100%}#p2e-thermal th,#p2e-thermal td{padding:7px 3px;white-space:normal;word-break:normal;overflow-wrap:anywhere;text-align:center;font-size:12px}#p2e-thermal h2{font-size:19px}#p2e-thermal th:nth-child(4){width:22%}#p2e-thermal th:nth-child(2){width:28%}}
 </style>
@@ -74,10 +74,17 @@
 </section>
 <section class="section panel textpanel" aria-labelledby="pdn-title"><h2 id="pdn-title">A3 전원 노이즈와 부하 해제</h2><p><a href="../docs/card-serdes-compact-filter.md">8층 120 Ω 필터의 전압·노이즈 비교</a> · <a href="a3-compact-filter/A3-compact-filter-TX-bypass-review.zip">TX 바이패스 KiCad·3D·CAM</a> · <a href="../docs/card-serdes-filter-qualification.md">필터 후보와 시험 조건</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-filter-release.png">부하 해제 파형 확대</a></p><p>120 Ω 비드와 100 µF 폴리머 감쇠안을 비교했습니다. 새 연결의 저항과 인덕턴스를 넣어 전압 여유를 계산했고, 전면 후보 세 곳의 동박 충돌을 KiCad에서 확인했습니다. <a href="../docs/card-serdes-damper-review.md">전압 여유와 배치 검증</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-damper-placement-conflicts.svg">동박 충돌 확대</a> · <a href="assets/schematic/detail/candidate-polymer-filters.png">감쇠 회로 Sheet 5</a></p><p><a href="../hardware/a3_damper_fixture/README.md">외부 감쇠 시험 PCB와 계측 방법</a> · <a href="a3-damper-fixture/assembly.png">조립 3D</a> · <a href="a3-damper-fixture/a3-damper-fixture-cam.zip">시험 PCB Gerber·드릴·BOM</a></p><p><a href="../docs/card-core-monitor-candidate.md">저전압 감시 회로 검증</a> · <a href="../docs/card-core-monitor-placement.md">8층 배치·켈빈 배선 시험</a> · <a href="a3-monitor-placement/A3-monitor-placement-review.zip">KiCad·3D·CAM 발췌</a> · <a href="a3-monitor-placement/tx-bypass-impedance.png">C161 임피던스</a> · <a href="assets/schematic/detail/candidate-power-sense-main.png">후보 Sheet 14</a> · <a href="assets/schematic/detail/candidate-power-sense-analog.png">후보 Sheet 15</a></p></section>
 <section aria-labelledby="geometry-title"><h2 id="geometry-title">E.1c · PCB 좌표에서 보는 노이즈 경로</h2>
-<p>77개 구간의 중심선 공백은 0 mm입니다. 선폭을 반영하면 인접 접지면 26곳과 비인접층 투영 1곳에서 가장자리가 일부 벗어납니다. AUX 감지선의 중심과 접지면 경계 간 최소 거리는 1.5 µm입니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
+<p>77개 중 6개는 인출부를 제외하면 검사할 중심선이 없습니다. 나머지 71개의 중심선 공백은 0 mm입니다. 선폭을 반영하면 인접 접지면 26곳과 비인접층 투영 1곳에서 가장자리가 일부 벗어납니다. AUX 감지선의 중심과 접지면 경계 간 최소 거리는 1.5 µm입니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
 <p><a href="a3-ntc-push-pull/A3-P2E-planes.svg">배선 전후와 PCIe 송신부 확대</a> · <a href="../docs/data/a3-p2e-planes.json">거버와 KiCad 대조 수치</a> · <a href="../docs/emi-noise-layout.md">변경점과 실물 시험</a></p>
 <h3>배선 가장자리 검토</h3><p class="sectionlead">항목을 선택하면 해당 층의 가장 큰 공백을 확대합니다. 단위는 이 층에서 기준면 밖에 놓인 배선의 총면적입니다. 분홍색은 실제 거버에서 계산한 영역입니다. 작은 영역은 보이도록 테두리를 덧그렸습니다. 신호 비아 주변 반경 0.55 mm와 PCIe·REFCLK의 접점 인출부를 제외했습니다.</p>
 <div id="risk-focus" class="controls" style="margin:8px 0 14px;flex-wrap:wrap"></div>
+<article id="reg-audit" class="panel" style="margin:14px 0;padding:16px">
+<h3>층간 정렬 여유</h3>
+<p>인접층 69개 중 5개는 카드 접점 경계에 닿습니다. 나머지 64개에서 접지면을 어느 방향으로든 아래 거리만큼 옮길 때 배선 중심이 경계에 닿을 수 있는 구간을 표시합니다. 구간별 최악 방향은 서로 다릅니다. 제조사 허용치나 불량률을 뜻하지 않습니다.</p>
+<div class="controls" style="flex-wrap:wrap"><label>가정한 이동 거리 <select id="reg-shift"><option>0</option><option>10</option><option selected>25</option><option>50</option><option>75</option></select> µm</label><strong id="reg-count" aria-live="polite"></strong></div>
+<div id="reg-targets" class="controls" style="flex-wrap:wrap;margin-top:8px"></div><p class="muted small" id="reg-detail"></p>
+<details><summary>집계에서 분리한 13개 구간</summary><div id="reg-skip"></div></details>
+</article>
 <div class="geometry-grid"><article class="panel"><div class="panelhead"><p class="small muted" id="stack-note"></p><div class="controls" role="group" aria-label="검토 구리층"><span id="layer-controls" class="controls"></span><span class="spacer"></span><button id="zoom-in" aria-label="PCB 확대">＋</button><button id="zoom-out" aria-label="PCB 축소">－</button><button id="zoom-reset">전체</button><button id="zoom-selection">선택 확대</button></div><div class="legend"><label><input type="checkbox" data-show="switching" checked><span class="swatch" style="background:#df653c"></span>SW 구리</label><label><input type="checkbox" data-show="sensitive" checked><span class="swatch" style="background:#7252ad"></span>민감 net</label><label><input type="checkbox" data-show="ground" checked><span class="swatch" style="background:#228268"></span>국부 GND</label><label><input type="checkbox" data-show="plane" checked><span class="swatch" style="background:#d7e8de"></span><span id="plane-label">GND 기준/투영면</span></label></div></div><div class="board-wrap"><svg id="board" viewBox="97 67 36 58" tabindex="0" role="img" aria-label="실제 PCB 환경 검토 지도. 드래그로 이동, 더하기와 빼기로 확대, Home으로 전체 보기."></svg></div><div class="board-note"><p id="layer-note"></p><p>주황 SW · 파랑 USB · 보라 REFCLK/크리스털 · 청록 FB/SENSE/KELVIN · 갈색 CT · 회색 PCIe · 빨간 × 미해결 GND</p><p>도형·표 항목을 선택하면 경로와 좌표가 표시됩니다. 드래그 이동, ＋/－ 확대, Home 전체 보기.</p></div></article>
 <div class="side-stack"><article class="panel selection" id="selection" aria-live="polite"></article><article class="panel"><div class="panelhead"><h3>스위칭 구리 · 입력 루프</h3><p class="small muted">면적 합격 한도는 없습니다. 입력 루프는 소자 내부를 직선으로 가정한 외부 경로 영역입니다.</p></div><div class="tablewrap"><table><thead><tr><th>출력 / 층</th><th>SW 면적</th><th>SW 길이</th><th>입력 루프</th></tr></thead><tbody id="switch-table"></tbody></table></div></article><article class="panel"><div class="panelhead"><h3>접지 귀환의 실제 연결</h3><p class="small muted">출발 pad에서 인접 GND 면에 접촉하는 via까지의 구리 경로.</p></div><div class="tablewrap"><table><thead><tr><th>위치</th><th>경로 길이</th><th>상태</th></tr></thead><tbody id="ground-table"></tbody></table></div></article><article class="panel issuebox"><h3>이 입력에서 남은 확인</h3><ul id="geometry-open"></ul></article></div></div></section>
 <section class="section" aria-labelledby="thermal-title"><h2 id="thermal-title">이전 기준판 · 주변 온도별 필요한 방열 성능</h2><p class="sectionlead">전력 예산을 모두 FPGA 열로 배정한 보수적 식의 요구값입니다. 곡선은 이 카드의 실제 열저항이나 예상 접합온도가 아닙니다.</p><div class="thermal-grid"><article class="panel"><div class="formula" id="thermal-formula"></div><div class="plotbox"><svg id="thermal-plot" viewBox="0 0 560 310" role="img" aria-label="주변 온도별 허용 유효 열저항 요구 곡선"></svg><p>그래프 아래쪽일수록 더 강한 방열이 필요합니다. 실제 카드의 유효 열저항은 아직 측정하지 않았습니다.</p></div><div class="thermalcontrols"><div class="controls" role="group" aria-label="주변 온도 선택" id="ambient-controls"></div><p class="small muted" id="ambient-selection" style="margin:8px 0 0" aria-live="polite"></p></div></article><article class="panel"><div class="panelhead"><h3>허용 유효 Rθ 상한 · K/W</h3><p class="small muted">수치가 작을수록 요구 방열 성능이 높습니다.</p></div><div class="tablewrap"><table><thead><tr><th>주변 온도</th><th id="target-column">75°C 설계 목표</th><th id="limit-column">85°C 권장 한계</th></tr></thead><tbody id="thermal-table"></tbody></table></div><div class="textpanel"><h3>계산에 포함된 것과 남은 것</h3><p id="heat-basis"></p><p id="usb-heat"></p><p>JEDEC 기준판의 열저항을 그대로 대입한 예상 온도를 표시하지 않습니다. X61 덮개 안의 국부 공기 온도, 실제 PCB·케이스의 열 경로, 부품 간 열 결합을 확인해야 합니다.</p><a href="../docs/thermal-environment-calculation.json">전체 식·전력 배정·원자료 JSON</a></div></article></div></section>
@@ -211,6 +218,38 @@ $('stack-note').textContent=S.note;
 $('layer-controls').innerHTML=S.display_layers.map(name=>`<button data-layer="${esc(name)}" aria-pressed="${name===layer}">${esc(name==='F.Cu'?'F · 앞면':name==='B.Cu'?'B · 뒷면':name.replace('.Cu',''))}</button>`).join('');
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{layer=b.dataset.layer;renderBoard()}));document.querySelectorAll('[data-show]').forEach(c=>c.addEventListener('change',()=>{show[c.dataset.show]=c.checked;renderBoard()}));$('zoom-in').onclick=()=>zoom(.75);$('zoom-out').onclick=()=>zoom(1.333333);$('zoom-reset').onclick=()=>{view=[...initialView];renderBoard()};
 $('zoom-selection').onclick=()=>{let cx,cy;const r=selection.kind==='switch'?E.switching_nodes[selection.index]:selection.kind==='ground'?E.local_ground_returns[selection.index]:selection.kind==='sensitive'?O.sensitive_copper[selection.index]:O.component_centers[selection.index];if(selection.kind==='switch'){const q=r.layers.find(s=>s.layer===layer)||r.layers[0];cx=(q.copper_bounds_mm[0]+q.copper_bounds_mm[2])/2;cy=(q.copper_bounds_mm[1]+q.copper_bounds_mm[3])/2;layer=q.layer;}else if(selection.kind==='ground'){[cx,cy]=r.pad_mm;layer=r.layer;}else if(selection.kind==='component'){[cx,cy]=r.position_mm;layer=r.layer;}else{const all=[];const collect=g=>{if(g.type==='GeometryCollection')g.geometries.forEach(collect);else{const walk=q=>{if(typeof q[0]==='number')all.push(q);else q.forEach(walk)};walk(g.coordinates)}};collect(r.geometry);cx=(Math.min(...all.map(p=>p[0]))+Math.max(...all.map(p=>p[0])))/2;cy=(Math.min(...all.map(p=>p[1]))+Math.max(...all.map(p=>p[1])))/2;layer=r.layer;}const w=12,h=w*initialView[3]/initialView[2];view=[cx-w/2,cy-h/2,w,h];renderBoard();};
+const reg=E.registration||[];
+$('reg-audit').hidden=!reg.length;
+const regFocus=reg.filter(r=>r.status==='interior'&&r.kind==='adjacent_ground');
+for(const [label,rows] of [
+ ['접점 경계에서 여유 0 µm',reg.filter(r=>r.status==='contact_boundary')],
+ ['인출부 제외 후 중심선 없음',reg.filter(r=>r.status==='masked')],
+ ['비인접층 투영',reg.filter(r=>r.kind!=='adjacent_ground')]]){
+ const text=document.createElement('p');text.textContent=label+' · '+rows.map(r=>r.net+' ('+r.layer+')').join(', ');$('reg-skip').append(text);
+}
+function screenRegistration(){
+ const radius=Number($('reg-shift').value),risks=regFocus.filter(r=>r.center_um<=radius);
+ $('reg-count').textContent=risks.length+' / '+regFocus.length+'개 구간';
+ $('reg-targets').replaceChildren();
+ $('reg-detail').textContent=risks.length?'구간을 누르면 접지면 경계와 가장 가까운 배선 중심을 확대합니다.':'선택한 거리 안에 들어오는 내부 구간이 없습니다.';
+ for(const r of risks){
+  const b=document.createElement('button');
+  b.style.cssText='max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:13px';
+  b.textContent=r.net+' · '+r.layer+' · '+r.center_um.toFixed(2)+' µm';
+  b.onclick=()=>{
+   const i=O.sensitive_copper.findIndex(c=>c.net===r.net&&c.layer===r.layer+'.Cu');
+   for(const k of ['sensitive','plane']){show[k]=true;document.querySelector('[data-show="'+k+'"]').checked=true;}
+   choose('sensitive',i);
+   const [x,y]=r.at_mm,[dx,dy]=r.plane_shift_to_touch_um,w=1.8,h=w*initialView[3]/initialView[2];
+   view=[x-w/2,y-h/2,w,h];renderBoard();
+   $('reg-detail').textContent=r.net+' · X '+x.toFixed(4)+' / Y '+y.toFixed(4)+' mm · '+r.plane+'.Cu 이동 시 ΔX '+dx.toFixed(2)+' / ΔY '+dy.toFixed(2)+' µm에서 접촉';
+   for(const btn of $('reg-targets').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===b));
+  };
+  $('reg-targets').append(b);
+ }
+}
+$('reg-shift').onchange=screenRegistration;
+screenRegistration();
 const hotspots=E.sensitive_reference_plane_windows.filter(r=>r.centerline_gap_outside_explicit_launches_mm>.00001);
 function largestOutside(g){
  const rings=[];
