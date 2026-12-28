@@ -160,6 +160,10 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
             vias = list(csv.DictReader(io.StringIO(packaged_card.read("Checks/RAMP-vias.csv").decode())))
             cam = json.loads(packaged_card.read("Checks/CAM.json"))
             assert len(vias) == 645 and sum(v["Type VII"] == "True" for v in vias) == 186
+            evidence = json.loads(packaged_card.read("Checks/Drill-screen.json"))
+            assert evidence == json.loads((ROOT / "docs/data/a3-p2e-drill.json").read_bytes())
+            assert evidence["layout"]=="E.1e" and evidence["via_flashes"]==5160
+            payload["emi"]["via_map"]=evidence
             drill = {}
             for tool in ("32", "40", "50"):
                 ring = "ring + " + tool + "um"
@@ -184,7 +188,7 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         hits = [x for x in emi['sensitive_reference_plane_windows']
                 if x['centerline_gap_outside_explicit_launches_mm']>0]
         assert len(emi['sensitive_reference_plane_windows'])==77
-        assert not hits and not gaps and references["layout"]=="E.1d"
+        assert not hits and not gaps and references["layout"]=="E.1e"
         assert len(payload["emi"]["edge_checks"])==references["edge_windows"]==0
         nearest = emi['switch_to_sensitive_clearance'][0]
         assert (nearest['net1'],nearest['net2'],nearest['pin_gap_mm'],nearest['outside_body_clearance_mm']) == ('SW_U5','PG_AUX',.2,1.5)

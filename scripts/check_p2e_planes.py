@@ -218,7 +218,7 @@ def details(old, new):
     def text(x, y, t, size=18, c="#133244"):
         out.append(f'<text x="{x}" y="{y}" fill="{c}" font-weight="600" font-size="{size}">{t}</text>')
 
-    text(28, 41, "E.1d    /    Drilled Gerber reference planes", 28)
+    text(28, 41, "E.1e    /    Drilled Gerber reference planes", 28)
     text(
         28,
         75,
@@ -300,7 +300,7 @@ def details(old, new):
             text(
                 left,
                 top + 254,
-                ("E.1d" if j else "D.2") + f"   /   {gap.length:.3f} mm   /   {area:.4f} mm²",
+                ("E.1e" if j else "D.2") + f"   /   {gap.length:.3f} mm   /   {area:.4f} mm²",
                 17,
             )
     text(
@@ -327,7 +327,7 @@ def verify(files, board):
     for k, (a, b) in changes.items():
         assert a["width_mm"] == b["width_mm"]
     result = dict(
-        layout="E.1d",
+        layout="E.1e",
         plane_clearance=new.clearances,
         reference="P2D D.2 Gerbers",
         area_method="Union of each segment at its aperture width, minus launch masks and drilled ground copper. XY in KiCad mm.",

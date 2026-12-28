@@ -144,7 +144,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1d",
+        "layout_revision": "E.1e",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": unchanged,
@@ -160,9 +160,9 @@ def inputs(root, cli):
     }
     assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
     vip = drills(root, b, files, report, expected_vias=645)
-    # Check the assumed tool compensation and also report the +50 um case.
-    assert report["tool"]["40"]["ring_um"] >= 76.2
-    assert report["tool"]["40"]["gap_um"] >= 152.4
+    for stats in report["tool"].values():
+        assert stats["ring_um"] >= 76.2 and stats["gap_um"] >= 152.4
+    files["Checks/Lands.json"] = (root / "lands.json").read_bytes()
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     test = bare_board_test(files)
     del files["CAM/A3-60R.ipc"]
@@ -290,6 +290,8 @@ def finish(root, files, planes):
     board=environment(root/PCB,e1=True)
     board["candidate"]="review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip!/"+PCB
     verify(files,board)
+    from check_p2e_drill import check as verify_drills
+    verify_drills(files)
     Path("docs/data/a3-p2e-emi.json").write_text(json.dumps(board)+"\n",encoding="utf8",newline="\n")
     files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
     files["review/3d/vendor/README.md"] += (
@@ -304,6 +306,7 @@ def finish(root, files, planes):
         for name, path in [
             ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
             ("Checks/Reference.json", Path("docs/data/a3-p2e-planes.json")),
+            ("Checks/Drill-screen.json", Path("docs/data/a3-p2e-drill.json")),
             ("Drawings/P2E-planes.svg", CARD.parent / "A3-P2E-planes.svg"),
             ("Rework/PAIR-ONLY.svg", CARD.parent / "A3-P2E-pair.svg"),
             ("Checks/Cycle.json", Path("docs/data/a3-p2e-cycle.json")),
